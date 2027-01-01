@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblia Proyecto - Buscador</title>
     <link rel="icon" href="favicon.jpeg" type="image/x-icon">
+    <link rel="manifest" href="manifest.json">
     <style>
         body {
             min-height: 100vh;
@@ -263,5 +264,13 @@ selectVersion.addEventListener('change', (e) => {
 llenarVersiones();
 generarLibros();
 </script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then((reg) => console.log('Service Worker registrado:', reg))
+          .catch((err) => console.log('Error registrando SW:', err));
+      }
+    </script>
 </body>
 </html>

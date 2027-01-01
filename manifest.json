@@ -1,0 +1,26 @@
+{
+  "name": "Biblia Proyecto",
+  "short_name": "Biblia",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0066cc",
+  "theme_color": "#0066cc",
+  "description": "Lee la Biblia en español con múltiples traducciones. Funciona sin internet.",
+  "icons": [
+    {
+      "src": "img/biblia.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/biblia.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["books", "reference", "education"],
+  "lang": "es",
+  "dir": "ltr"
+}

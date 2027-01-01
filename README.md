@@ -23,7 +23,6 @@ Una interfaz web minimalista y rápida para consultar la **Santa Biblia en espa�
 - **Modo Presentación:** Pantalla completa con versículos en tamaño gigante, fondo oscuro y contraste optimizado para proyectar en pantalla grande (iglesia, templo, estudio grupal). Incluye navegación con flechas, teclado (ESC para salir) y ajuste automático de tamaño según la longitud del versículo.
 - **Diseño responsivo:** Se adapta a celulares, tablets y computadoras.
 - **Arquitectura estática:** Carga ultra rápida, sin base de datos, sin backend. Funciona abriendo los archivos HTML directamente en el navegador.
-- **Conversor de versiones:** Incluye una herramienta para procesar archivos JSON de otras versiones y convertirlos al formato del proyecto.
 
 ## 🚀 Tecnologías utilizadas
 
@@ -41,9 +40,6 @@ Biblia/
 ├── style.css               # Estilos globales
 ├── README.md               # Documentación del proyecto
 ├── favicon.jpeg
-├── herramienta-conversor.html   # Conversor JSON→JS (múltiples versiones)
-├── herramienta.html                 # Formateador Bíblico PRO
-├── herramientaparaponertodomasrapido.html  # Inyector de Versículos HTML
 ├── data/                   # Versiones organizadas por carpeta
 │   ├── rvr1960/            # Reina Valera 1960 (66 libros .js)
 │   ├── nvi/                # Nueva Versión Internacional (66 libros)
@@ -81,7 +77,7 @@ Este proyecto se encuentra actualmente en fase **Beta**.
 
 > **Importante:** Este código no fue escrito completamente por mí (Jahzeel), ya que aún estoy aprendiendo JavaScript. Utilicé **VibeCode (IA)** para crear partes importantes del proyecto, como `capitulo.html` —un archivo HTML que en gran parte es un script para indexar todos los libros `.js` de la carpeta `data/` y mostrarlos dinámicamente en el navegador sin necesidad de crear una página por cada capítulo.
 
-Los textos bíblicos de la versión RVR1960 fueron obtenidos de [josevladimir/bible-json](https://github.com/josevladimir/bible-json). Las demás versiones provienen de [mrk214/bible-data-es-spa](https://github.com/mrk214/bible-data-es-spa) y fueron convertidas al formato del proyecto usando la herramienta incluida.
+Los textos bíblicos de la versión RVR1960 fueron obtenidos de [josevladimir/bible-json](https://github.com/josevladimir/bible-json). Las demás versiones provienen de [mrk214/bible-data-es-spa](https://github.com/mrk214/bible-data-es-spa) y fueron convertidas al formato del proyecto usando una herramienta.
 
 ---
 
