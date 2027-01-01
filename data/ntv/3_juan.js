@@ -1,0 +1,21 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Saludos'},
+    {tipo: 'versiculo', numero: 1, texto: 'Yo, Juan, el anciano, le escribo esta carta a Gayo, mi querido amigo, a quien amo en la verdad.'},
+    {tipo: 'versiculo', numero: 2, texto: 'Querido amigo, espero que te encuentres bien, y que estés tan saludable en cuerpo así como eres fuerte en espíritu.'},
+    {tipo: 'versiculo', numero: 3, texto: 'Hace poco regresaron algunos de los maestros itinerantes, y me alegraron mucho cuando me contaron de tu fidelidad y de que vives de acuerdo con la verdad.'},
+    {tipo: 'versiculo', numero: 4, texto: 'No hay nada que me cause más alegría que oír que mis hijos siguen la verdad.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Querido amigo, le eres fiel a Dios cada vez que te pones al servicio de los maestros itinerantes que pasan por ahí aunque no los conozcas.'},
+    {tipo: 'titulo', texto: 'Cuidar de los obreros del Señor'},
+    {tipo: 'versiculo', numero: 6, texto: 'Ellos le han contado a la iglesia de aquí de tu cariñosa amistad. Te pido que sigas supliendo las necesidades de esos maestros tal como le agrada a Dios;'},
+    {tipo: 'versiculo', numero: 7, texto: 'pues viajan en servicio al Señor y no aceptan nada de los que no son creyentes.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Por lo tanto, somos nosotros los que debemos apoyarlos y así ser sus colaboradores cuando enseñan la verdad.'},
+    {tipo: 'versiculo', numero: 9, texto: 'Le escribí a la iglesia acerca de esto, pero Diótrefes —a quien le encanta ser el líder— no quiere tener nada que ver con nosotros.'},
+    {tipo: 'versiculo', numero: 10, texto: 'Cuando yo vaya sacaré a relucir las cosas que hace y sus infames acusaciones contra nosotros. No solo se niega a recibir a los maestros itinerantes, sino que les dice a otros que no los ayuden y, cuando los ayudan, él los expulsa de la iglesia.'},
+    {tipo: 'versiculo', numero: 11, texto: 'Querido amigo, no te dejes influir por ese mal ejemplo. Imita solamente lo bueno. Recuerda que los que hacen lo bueno demuestran que son hijos de Dios, y los que hacen lo malo demuestran que no conocen a Dios.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Todos, incluso la verdad misma, hablan bien de Demetrio. Nosotros también podemos afirmar lo mismo de él, y ustedes saben que decimos la verdad.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Tengo mucho más que decirte, pero no quiero hacerlo con pluma y tinta,'},
+    {tipo: 'versiculo', numero: 14, texto: 'porque espero verte pronto, y entonces hablaremos cara a cara.'},
+    {tipo: 'versiculo', numero: 15, texto: 'La paz sea contigo.'}
+  ]
+];

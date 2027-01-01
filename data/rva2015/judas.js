@@ -1,0 +1,31 @@
+export default [
+  [
+    {tipo: 'versiculo', numero: 1, texto: 'Judas, siervo de Jesucristo y hermano de Santiago, a los llamados, amados en Dios Padre y guardados en Jesucristo:'},
+    {tipo: 'versiculo', numero: 2, texto: 'Misericordia, paz y amor les sean multiplicados.'},
+    {tipo: 'titulo', texto: 'Condenación de los falsos maestros'},
+    {tipo: 'versiculo', numero: 3, texto: 'Amados, mientras me esforzaba por escribirles acerca de nuestra común salvación me ha sido necesario escribir para exhortarles a que contiendan eficazmente por la fe que fue entregada una vez a los santos.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Porque algunos hombres han entrado encubiertamente, los cuales desde antiguo habían sido destinados para esta condenación. Ellos son hombres impíos, que convierten la gracia de nuestro Dios en libertinaje, y niegan al único Soberano y Señor nuestro, Jesucristo.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Ahora bien, quiero hacerles recordar, ya que todo lo han sabido, que el Señor, al librar al pueblo una vez de la tierra de Egipto, después destruyó a los que no creyeron.'},
+    {tipo: 'versiculo', numero: 6, texto: 'También a los ángeles que no guardaron su primer estado sino que abandonaron su propia morada los ha reservado bajo tinieblas en prisiones eternas para el juicio del gran día.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Asimismo, Sodoma, Gomorra y las ciudades vecinas, que de la misma manera fornicaron y fueron tras vicios contra lo natural, son puestas por ejemplo, sufriendo la pena del fuego eterno.'},
+    {tipo: 'versiculo', numero: 8, texto: 'De la misma manera, también estos soñadores mancillan la carne, rechazan toda autoridad y maldicen las potestades superiores.'},
+    {tipo: 'versiculo', numero: 9, texto: 'Pero ni aun el arcángel Miguel, cuando contendía disputando con el diablo sobre el cuerpo de Moisés, se atrevió a pronunciar un juicio de maldición contra él sino que dijo: “El Señor te reprenda” .'},
+    {tipo: 'versiculo', numero: 10, texto: 'Pero estos maldicen lo que no conocen; y en lo que por instinto comprenden, se corrompen como animales irracionales.'},
+    {tipo: 'versiculo', numero: 11, texto: '¡Ay de ellos! Porque han seguido el camino de Caín ; por recompensa se lanzaron en el error de Balaam y perecieron en la insurrección de Coré .'},
+    {tipo: 'versiculo', numero: 12, texto: 'Estos que participan en las comidas fraternales de ustedes son manchas, apacentándose a sí mismos sin temor alguno. Son nubes sin agua llevadas de acá para allá por los vientos. Son árboles marchitos como en otoño, sin fruto, dos veces muertos y desarraigados.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Son fieras olas del mar que arrojan la espuma de sus propias abominaciones. Son estrellas errantes para las cuales está reservada para siempre la profunda oscuridad de las tinieblas.'},
+    {tipo: 'versiculo', numero: 14, texto: 'Acerca de los mismos también profetizó Enoc, séptimo después de Adán, diciendo: “He aquí, el Señor vino entre sus santos millares'},
+    {tipo: 'versiculo', numero: 15, texto: 'para hacer juicio contra todos y declarar convicta a toda persona respecto a todas sus obras de impiedad que ellos han hecho impíamente, y respecto a todas las duras palabras que los pecadores impíos han hablado contra él” .'},
+    {tipo: 'versiculo', numero: 16, texto: 'Estos se quejan de todo y todo lo critican, andando según sus propios malos deseos. Su boca habla arrogancias, adulando a las personas para sacar provecho.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Pero ustedes, amados, acuérdense de las palabras que antes han sido dichas por los apóstoles de nuestro Señor Jesucristo;'},
+    {tipo: 'versiculo', numero: 18, texto: 'porque ellos les decían: “En los últimos tiempos habrá burladores que andarán según sus propias pasiones, como impíos que son”.'},
+    {tipo: 'versiculo', numero: 19, texto: 'Estos son los que causan divisiones. Son sensuales y no tienen al Espíritu.'},
+    {tipo: 'versiculo', numero: 20, texto: 'Pero ustedes, oh amados, edificándose sobre la santísima fe de ustedes y orando en el Espíritu Santo,'},
+    {tipo: 'titulo', texto: 'Amonestaciones y exhortaciones'},
+    {tipo: 'versiculo', numero: 21, texto: 'consérvense en el amor de Dios, aguardando con esperanza la misericordia de nuestro Señor Jesucristo para vida eterna.'},
+    {tipo: 'versiculo', numero: 22, texto: 'De algunos que vacilan tengan misericordia;'},
+    {tipo: 'versiculo', numero: 23, texto: 'a otros hagan salvos arrebatándolos del fuego; y a otros ténganles misericordia, pero con cautela, odiando hasta la ropa contaminada por su carne.'},
+    {tipo: 'versiculo', numero: 24, texto: 'Y a aquel que es poderoso para guardarlos sin caída y para presentarlos irreprensibles delante de su gloria con grande alegría;'},
+    {tipo: 'versiculo', numero: 25, texto: 'al único Dios , nuestro Salvador por medio de Jesucristo nuestro Señor, sea la gloria, la majestad, el dominio y la autoridad desde antes de todos los siglos, ahora y por todos los siglos. Amén.'}
+  ]
+];

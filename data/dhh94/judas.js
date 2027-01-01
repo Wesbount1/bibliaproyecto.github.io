@@ -1,0 +1,32 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Saludo'},
+    {tipo: 'versiculo', numero: 1, texto: 'Judas, siervo de Jesucristo y hermano de Santiago, saluda a los que Dios el Padre ama y ha llamado, los cuales son protegidos por Jesucristo.'},
+    {tipo: 'versiculo', numero: 2, texto: 'Reciban ustedes abundancia de misericordia, paz y amor.'},
+    {tipo: 'titulo', texto: 'Denuncia de la conducta de algunos'},
+    {tipo: 'versiculo', numero: 3, texto: 'Queridos hermanos, he sentido grandes deseos de escribirles acerca de la salvación que tanto ustedes como yo tenemos; pero ahora me veo en la necesidad de hacerlo para rogarles que luchen por la fe que una vez fue entregada al pueblo santo.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Porque por medio de engaños se han infiltrado ciertas personas a quienes las Escrituras ya habían señalado desde hace mucho tiempo para la condenación. Son hombres malvados, que toman la bondad de nuestro Dios como pretexto para una vida desenfrenada, y niegan a nuestro único Dueño y Señor, Jesucristo.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Aunque ustedes ya lo saben, quiero recordarles que el Señor, después que sacó de Egipto al pueblo de Israel, destruyó a los que no creyeron.'},
+    {tipo: 'titulo', texto: 'Anuncio del castigo divino'},
+    {tipo: 'versiculo', numero: 6, texto: 'Y a los ángeles que no conservaron su debido puesto, sino que dejaron su propio hogar, Dios los retiene en prisiones oscuras y eternas para el gran día del juicio.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Lo mismo que esos ángeles, también Sodoma y Gomorra y las ciudades vecinas se entregaron a la prostitución, y se dejaron llevar por vicios contra la naturaleza. Por eso sufrieron el castigo del fuego eterno y quedaron como advertencia para todos.'},
+    {tipo: 'versiculo', numero: 8, texto: 'A pesar de ello, también esos hombres, viviendo en sueños, contaminan su cuerpo, rechazan la autoridad del Señor e insultan a los poderes superiores.'},
+    {tipo: 'versiculo', numero: 9, texto: 'El mismo arcángel Miguel, cuando luchaba contra el diablo disputándole el cuerpo de Moisés, no se atrevió a condenarlo con insultos, sino que solamente le dijo: «¡Que el Señor te reprenda!»'},
+    {tipo: 'versiculo', numero: 10, texto: 'Pero esos hombres hablan mal de las cosas que no conocen; y en cuanto a las que conocen por instinto, como las conocen los animales sin entendimiento, las usan para su propia condenación.'},
+    {tipo: 'versiculo', numero: 11, texto: '¡Ay de ellos!, porque han seguido el ejemplo de Caín. Por ganar dinero se han desviado, como Balaam, y como Coré, mueren por su rebeldía.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Son una vergüenza en las fiestas de amor fraternal que ustedes celebran, en las que ellos comen y beben alegremente, sin mostrar ningún respeto. Son pastores que cuidan solamente de sí mismos. Son nubes sin agua, llevadas por el viento. Son árboles que no dan fruto a su tiempo, dos veces muertos y arrancados de raíz.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Son violentas olas del mar, que arrojan como espuma sus acciones vergonzosas. Son estrellas que han perdido su rumbo y están condenadas a pasar la eternidad en la más negra oscuridad.'},
+    {tipo: 'versiculo', numero: 14, texto: 'También Henoc, que fue el séptimo después de Adán, habló proféticamente cuando dijo acerca de esa gente: «Vi al Señor, que venía con miles y miles de sus ángeles'},
+    {tipo: 'versiculo', numero: 15, texto: 'a juzgar a todos los hombres y a condenarlos por todo el mal que cometieron en su maldad y por todas las palabras insolentes que como malvados pecadores dijeron contra él.»'},
+    {tipo: 'versiculo', numero: 16, texto: 'De todo se quejan, todo lo critican y solo buscan satisfacer sus propios deseos. Hablan con jactancia, y adulan a los demás para aprovecharse de ellos.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Pero ustedes, queridos hermanos, acuérdense de que los apóstoles de nuestro Señor Jesucristo'},
+    {tipo: 'versiculo', numero: 18, texto: 'les habían dicho: «En los últimos tiempos habrá gente burlona, que vivirá de acuerdo con sus malos deseos.»'},
+    {tipo: 'versiculo', numero: 19, texto: 'Esos son los que causan divisiones; siguen sus deseos naturales y no tienen el Espíritu de Dios.'},
+    {tipo: 'versiculo', numero: 20, texto: 'Pero ustedes, queridos hermanos, manténganse firmes en su santísima fe. Oren guiados por el Espíritu Santo.'},
+    {tipo: 'versiculo', numero: 21, texto: 'Consérvense en el amor de Dios y esperen el día en que nuestro Señor Jesucristo, en su misericordia, nos dará la vida eterna.'},
+    {tipo: 'titulo', texto: 'Exhortación a la fidelidad'},
+    {tipo: 'versiculo', numero: 22, texto: 'Tengan compasión de los que dudan.'},
+    {tipo: 'versiculo', numero: 23, texto: 'A unos sálvenlos sacándolos del fuego, y tengan compasión de otros, aunque cuídense de ellos y aborrezcan hasta la ropa que llevan contaminada por su mala vida.'},
+    {tipo: 'versiculo', numero: 25, texto: 'El Dios único, Salvador nuestro, tiene poder para cuidar de que ustedes no caigan, y para presentarlos sin mancha y llenos de alegría ante su gloriosa presencia. A él sea la gloria, la grandeza, el poder y la autoridad, por nuestro Señor Jesucristo, antes, ahora y siempre. Amén.'}
+  ]
+];

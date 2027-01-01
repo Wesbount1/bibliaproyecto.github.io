@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblia Proyecto</title>
+    <link rel="icon" href="favicon.jpeg" type="image/x-icon">
+    <style>
+        body {
+            min-height: 100vh;
+            background: url('img/fondoazul.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px 20px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.1em;
+            margin: 10px 0;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .descripcion {
+            font-size: 1.15em;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #0066cc;
+            margin: 30px auto;
+            max-width: 700px;
+        }
+
+        .nota-ia {
+            font-size: 1em;
+            line-height: 1.6;
+            background: rgba(0, 102, 204, 0.15);
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 5px solid #0066cc;
+            margin: 40px auto 20px auto;
+            max-width: 750px;
+        }
+
+        .imagen {
+            margin: 30px auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+            max-width: 300px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background-color: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        a:hover {
+            background-color: #0052a3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bienvenido a la verdad de las verdades</h1>
+    <img src="img/biblia.jpeg" alt="imagen de la biblia" class="imagen">
+
+    <div class="descripcion">
+        <p><strong>Bienvenido a Biblia Proyecto.</strong></p>
+        <p>Este es un sitio web diseñado para leer la Biblia en español con múltiples traducciones de forma sencilla y accesible desde cualquier dispositivo. Aquí puedes navegar por todos los libros de las Escrituras, leer capítulo por capítulo y explorar la Palabra de Dios con una interfaz clara y cómoda.</p>
+        <p><strong>Incluye 11 versiones:</strong> Reina Valera 1960, Nueva Versión Internacional, Nueva Biblia de las Américas, Nueva Traducción Viviente, Dios Habla Hoy 1994, Dios Habla Hoy Inicial, La Biblia de las Américas, Reina Valera Actualizada 2015, Reina Valera Contemporánea, Traducción en Lenguaje Actual y Traducción en Lenguaje Actual Inicial.</p>
+        <p><strong>Modo presentación:</strong> Ideal para proyectar en pantalla grande (iglesia, templo, estudio grupal). Haz clic en el botón ▣ mientras lees un capítulo para activar el modo pantalla completa con versículos en tamaño gigante.</p>
+    </div>
+
+    <p>Este es un proyecto creado por Jahzeel.</p>
+    <p>Les presento la biblia en versión Reina Valera (1960) y muchas otras traducciones.</p>
+
+    <div class="nota-ia">
+        <p><strong>Nota sobre el código:</strong> Este código no fue escrito completamente por mí (Jahzeel), ya que aún estoy aprendiendo JavaScript. Utilicé <strong>VibeCode (IA)</strong> para crear <em>capitulo.html</em> —un archivo HTML que en gran parte es un script para indexar todos los libros <code>.js</code> de la carpeta <code>data/</code> y mostrarlos dinámicamente en el navegador sin necesidad de crear una página por cada capítulo.</p>
+    </div>
+
+    <a href="buscador.html">Ir a leer la biblia</a>
+</body>
+</html>

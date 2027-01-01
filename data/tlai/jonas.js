@@ -1,0 +1,61 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Jonás desobedece a Dios'},
+    {tipo: 'versiculo', numero: 1, texto: 'Cierto día, un hombre llamado Jonás hijo de Amitai recibió un mensaje de parte de Dios:'},
+    {tipo: 'versiculo', numero: 2, texto: '«¡Levántate, ve a la gran ciudad de Nínive y diles que ya he visto lo malvados que son!»'},
+    {tipo: 'versiculo', numero: 3, texto: 'Pero en vez de ir a Nínive, Jonás decidió irse lo más lejos posible, a un lugar donde Dios no pudiera encontrarlo. Llegó al puerto de Jope y encontró un barco que estaba a punto de salir. Pagó su pasaje y se embarcó, contento de irse lo más lejos posible de Dios.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Cuando ya estaban en alta mar, Dios mandó un viento muy fuerte que pronto se convirtió en una terrible tempestad. El barco estaba a punto de romperse en pedazos.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Cada uno de los marineros, temblando de miedo, llamaba a gritos a su dios. Ya desesperados, arrojaron al mar toda la carga del barco para quitarle peso. Mientras tanto, Jonás dormía plácidamente en la bodega del barco.'},
+    {tipo: 'versiculo', numero: 6, texto: 'El capitán se le acercó y le dijo:'},
+    {tipo: 'versiculo', numero: 7, texto: 'Al mismo tiempo, los marineros decían:'},
+    {tipo: 'versiculo', numero: 8, texto: 'Entonces, los marineros preguntaron a Jonás:'},
+    {tipo: 'versiculo', numero: 9, texto: 'Jonás respondió:'},
+    {tipo: 'versiculo', numero: 11, texto: 'Los marineros, llenos de terror, le dijeron:'},
+    {tipo: 'versiculo', numero: 12, texto: '—Échenme al mar, y el mar se calmará —contestó Jonás—. Esta terrible tempestad cayó sobre ustedes por mi culpa.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Los marineros comenzaron a remar con todas sus fuerzas, tratando de acercar el barco a tierra; pero no pudieron. Las olas eran cada vez más altas, y la tormenta casi los destruía.'},
+    {tipo: 'versiculo', numero: 14, texto: 'Desesperados, los marineros gritaron: «¡Dios! ¡Por favor, no nos dejes morir por matar a un hombre inocente! No nos culpes de su muerte, pues eres tú, Dios mío, quien ha querido hacer todo esto».'},
+    {tipo: 'versiculo', numero: 15, texto: 'Entonces los marineros tomaron a Jonás y lo tiraron al mar. De inmediato el mar se calmó.'},
+    {tipo: 'versiculo', numero: 16, texto: 'Al ver lo sucedido, los marineros reconocieron al Dios de Israel como su Dios, le presentaron una ofrenda y prometieron seguir adorándolo.'},
+    {tipo: 'versiculo', numero: 17, texto: '17 (2.1) Entonces Dios mandó un pez enorme, que se tragó a Jonás. Y Jonás estuvo dentro del pez tres días y tres noches.'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Jonás ora a Dios'},
+    {tipo: 'versiculo', numero: 1, texto: '1 (2) Desde allí, Jonás oró a Dios:'},
+    {tipo: 'versiculo', numero: 2, texto: '2 (3) «Cuando estaba sufriendo,'},
+    {tipo: 'versiculo', numero: 3, texto: '3 (4) »Me arrojaste a lo más hondo del mar.'},
+    {tipo: 'versiculo', numero: 4, texto: '4 (5) »Llegué a pensar que ya no me querías,'},
+    {tipo: 'versiculo', numero: 5, texto: '5 (6) »Me había hundido por completo.'},
+    {tipo: 'versiculo', numero: 6, texto: '6 (7) »Creí que ya nunca saldría del fondo del mar.'},
+    {tipo: 'versiculo', numero: 7, texto: '7 (8) »Cuando ya estaba sin fuerzas,'},
+    {tipo: 'versiculo', numero: 8, texto: '8 (9) »Los que adoran a otros dioses,'},
+    {tipo: 'versiculo', numero: 9, texto: '9 (10) »Pero yo voy a adorarte'},
+    {tipo: 'versiculo', numero: 10, texto: '10 (11) Por fin, Dios le ordenó al pez: «¡Arroja a Jonás en la orilla del mar!»'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Jonás obedece a Dios'},
+    {tipo: 'versiculo', numero: 1, texto: 'Dios volvió a hablarle a Jonás, y le dio esta orden:'},
+    {tipo: 'versiculo', numero: 2, texto: '«¡Levántate, ve a la gran ciudad de Nínive! Anúnciales el mensaje que voy a darte».'},
+    {tipo: 'versiculo', numero: 3, texto: 'Esta vez Jonás sí obedeció a Dios: se levantó y se fue a Nínive. Aquella ciudad era tan grande que para recorrerla toda se necesitaban tres días completos.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Jonás entró en la ciudad, y durante todo un día estuvo anunciando: «¡Dentro de cuarenta días Dios va a destruir esta ciudad!»'},
+    {tipo: 'versiculo', numero: 5, texto: 'Entonces toda la gente de Nínive dejó de hacer lo malo y decidió obedecer solo a Dios. Y como querían demostrar que deseaban cambiar su manera de vivir, se pusieron ropa de tela áspera y ayunaron . Todos ellos, desde el más rico hasta el más pobre, no comieron nada ese día.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Cuando el rey de Nínive supo esto, se levantó de su trono. Luego se quitó sus ropas finas, se puso ropas ásperas, y se sentó en el suelo. Todo esto lo hizo en señal de humildad ante Dios.'},
+    {tipo: 'versiculo', numero: 7, texto: 'De inmediato el rey envió un anuncio a toda la gente de Nínive:'},
+    {tipo: 'versiculo', numero: 8, texto: 'Todo el mundo está obligado a ponerse ropas ásperas, y deberán cubrir los animales con mantas ásperas.'},
+    {tipo: 'versiculo', numero: 9, texto: 'Si dejamos de hacer lo malo, tal vez a Dios se le pase el enojo, y no nos destruirá».'},
+    {tipo: 'versiculo', numero: 10, texto: 'Y al ver que toda la gente de Nínive dejó de hacer lo malo, Dios decidió no destruirlos.'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Jonás discute con Dios'},
+    {tipo: 'versiculo', numero: 1, texto: 'Jonás se enojó muchísimo, pues no le gustó que Dios hubiera perdonado a la gente de Nínive.'},
+    {tipo: 'versiculo', numero: 2, texto: 'Muy molesto, le dijo a Dios:'},
+    {tipo: 'versiculo', numero: 3, texto: 'A mí me molesta eso; prefiero que me quites la vida. Si vas a ser así, mejor mátame.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Dios le preguntó a Jonás:'},
+    {tipo: 'versiculo', numero: 5, texto: 'Jonás salió de la ciudad y se fue a un lugar desde donde podía verlo todo. Luego cortó unas ramas y construyó un refugio para protegerse del sol. Se sentó bajo la sombra, y se puso a esperar lo que iba a pasarle a la ciudad.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Por su parte, Dios hizo brotar una planta; esta creció y cubrió el refugio de Jonás. Así Dios le dio a Jonás una sombra mejor para que no sintiera tanto calor. ¡Jonás quedó muy contento con aquella planta!'},
+    {tipo: 'versiculo', numero: 7, texto: 'Pero después, Dios hizo que un gusano viniera al otro día, y picara la planta. Esta pronto se secó,'},
+    {tipo: 'versiculo', numero: 8, texto: 'y cuando salió el sol, Dios mandó un viento tan caliente que el pobre Jonás casi se desmayaba. Era tanto el calor que Jonás quería morirse; por eso gritó:'},
+    {tipo: 'versiculo', numero: 9, texto: 'Entonces Dios le preguntó a Jonás:'},
+    {tipo: 'versiculo', numero: 10, texto: 'Dios le respondió a Jonás:'},
+    {tipo: 'versiculo', numero: 11, texto: '¿No crees que yo debo preocuparme y tener compasión por la ciudad de Nínive? En esta gran ciudad viven ciento veinte mil personas que no saben qué hacer para salvarse, y hay muchos animales.'}
+  ]
+];

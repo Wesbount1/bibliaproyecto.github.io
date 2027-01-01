@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblia Proyecto - Buscador</title>
+    <link rel="icon" href="favicon.jpeg" type="image/x-icon">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px 20px;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('img/fondoazul.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        p {
+            color: #e0e0e0;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .select-version-container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+        }
+
+        .select-version-container label {
+            color: #fff;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .select-version-container select {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            background: #fff;
+            color: #222;
+            cursor: pointer;
+            min-width: 250px;
+        }
+
+        .select-version-container select:focus {
+            outline: 2px solid #00aaff;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 480px;
+            margin: 0 auto 30px auto;
+            text-align: left;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li a {
+            display: block;
+            width: 100%;
+            padding: 12px 18px;
+            background-color: rgba(0, 102, 204, 0.85);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        li a:hover {
+            background-color: rgba(0, 102, 204, 1);
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        a.volver {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 32px;
+            background-color: rgba(0, 102, 204, 0.85);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        a.volver:hover {
+            background-color: rgba(0, 102, 204, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Selecciona un libro de la Biblia</h1>
+
+    <div class="select-version-container">
+        <label for="select-version">Versión:</label>
+        <select id="select-version"></select>
+    </div>
+
+    <p>Haz clic en el libro que deseas leer:</p>
+    <ul id="lista-libros">
+        <!-- Los libros se insertan aquí con JavaScript -->
+    </ul>
+
+    <a href="index.html" class="volver">← Inicio</a>
+
+<script>
+// Versiones disponibles
+const versiones = {
+    'rvr1960': 'Reina Valera 1960',
+    'nvi': 'Nueva Versión Internacional',
+    'nbla': 'Nueva Biblia de las Américas',
+    'ntv': 'Nueva Traducción Viviente',
+    'dhh94': 'Dios Habla Hoy 1994',
+    'dhh94i': 'Dios Habla Hoy Inicial',
+    'lbla': 'La Biblia de las Américas',
+    'rva2015': 'Reina Valera Actualizada 2015',
+    'rvc': 'Reina Valera Contemporánea',
+    'tla': 'Traducción en Lenguaje Actual',
+    'tlai': 'Traducción en Lenguaje Actual Inicial'
+};
+
+const libros = [
+    {key: 'genesis', nombre: 'Génesis'},
+    {key: 'exodo', nombre: 'Éxodo'},
+    {key: 'levitico', nombre: 'Levítico'},
+    {key: 'numeros', nombre: 'Números'},
+    {key: 'deuteronomio', nombre: 'Deuteronomio'},
+    {key: 'josue', nombre: 'Josué'},
+    {key: 'jueces', nombre: 'Jueces'},
+    {key: 'rut', nombre: 'Rut'},
+    {key: '1_samuel', nombre: '1 Samuel'},
+    {key: '2_samuel', nombre: '2 Samuel'},
+    {key: '1_reyes', nombre: '1 Reyes'},
+    {key: '2_reyes', nombre: '2 Reyes'},
+    {key: '1_cronicas', nombre: '1 Crónicas'},
+    {key: '2_cronicas', nombre: '2 Crónicas'},
+    {key: 'esdras', nombre: 'Esdras'},
+    {key: 'nehemias', nombre: 'Nehemías'},
+    {key: 'ester', nombre: 'Ester'},
+    {key: 'job', nombre: 'Job'},
+    {key: 'salmos', nombre: 'Salmos'},
+    {key: 'proverbios', nombre: 'Proverbios'},
+    {key: 'eclesiastes', nombre: 'Eclesiastés'},
+    {key: 'cantares', nombre: 'Cantares'},
+    {key: 'isaias', nombre: 'Isaías'},
+    {key: 'jeremias', nombre: 'Jeremías'},
+    {key: 'lamentaciones', nombre: 'Lamentaciones'},
+    {key: 'ezequiel', nombre: 'Ezequiel'},
+    {key: 'daniel', nombre: 'Daniel'},
+    {key: 'oseas', nombre: 'Oseas'},
+    {key: 'joel', nombre: 'Joel'},
+    {key: 'amos', nombre: 'Amós'},
+    {key: 'abdias', nombre: 'Abdías'},
+    {key: 'jonas', nombre: 'Jonás'},
+    {key: 'miqueas', nombre: 'Miqueas'},
+    {key: 'nahum', nombre: 'Nahúm'},
+    {key: 'sofonias', nombre: 'Sofonías'},
+    {key: 'zacarias', nombre: 'Zacarías'},
+    {key: 'malaquias', nombre: 'Malaquías'},
+    {key: 'mateo', nombre: 'Mateo'},
+    {key: 'marcos', nombre: 'Marcos'},
+    {key: 'lucas', nombre: 'Lucas'},
+    {key: 'juan', nombre: 'Juan'},
+    {key: 'hechos', nombre: 'Hechos'},
+    {key: 'romanos', nombre: 'Romanos'},
+    {key: '1_corintios', nombre: '1 Corintios'},
+    {key: '2_corintios', nombre: '2 Corintios'},
+    {key: 'efesios', nombre: 'Efesios'},
+    {key: 'colosenses', nombre: 'Colosenses'},
+    {key: '1_tesalonicenses', nombre: '1 Tesalonicenses'},
+    {key: '2_tesalonicenses', nombre: '2 Tesalonicenses'},
+    {key: '1_timoteo', nombre: '1 Timoteo'},
+    {key: '2_timoteo', nombre: '2 Timoteo'},
+    {key: 'tito', nombre: 'Tito'},
+    {key: 'hebreos', nombre: 'Hebreos'},
+    {key: 'santiago', nombre: 'Santiago'},
+    {key: '1_pedro', nombre: '1 Pedro'},
+    {key: '2_pedro', nombre: '2 Pedro'},
+    {key: '1_juan', nombre: '1 Juan'},
+    {key: '2_juan', nombre: '2 Juan'},
+    {key: '3_juan', nombre: '3 Juan'},
+    {key: 'judas', nombre: 'Judas'},
+    {key: 'apocalipsis', nombre: 'Apocalipsis'}
+];
+
+const selectVersion = document.getElementById('select-version');
+const listaLibros = document.getElementById('lista-libros');
+
+let versionSeleccionada = 'rvr1960';
+
+// Llenar selector de versiones
+function llenarVersiones() {
+    selectVersion.innerHTML = '';
+    for (const [clave, nombre] of Object.entries(versiones)) {
+        const opcion = document.createElement('option');
+        opcion.value = clave;
+        opcion.textContent = nombre;
+        if (clave === versionSeleccionada) opcion.selected = true;
+        selectVersion.appendChild(opcion);
+    }
+}
+
+// Generar lista de libros con enlaces que incluyen versión
+function generarLibros() {
+    listaLibros.innerHTML = '';
+    for (const libro of libros) {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="capitulo.html?libro=${libro.key}&capitulo=1&version=${versionSeleccionada}">${libro.nombre}</a>`;
+        listaLibros.appendChild(li);
+    }
+}
+
+// Eventos
+selectVersion.addEventListener('change', (e) => {
+    versionSeleccionada = e.target.value;
+    generarLibros();
+});
+
+// Inicializar
+llenarVersiones();
+generarLibros();
+</script>
+</body>
+</html>

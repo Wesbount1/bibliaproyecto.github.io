@@ -1,0 +1,32 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Saludo'},
+    {tipo: 'versiculo', numero: 1, texto: 'Yo, Judas, estoy al servicio del Señor Jesucristo y soy hermano de Santiago. Escribo esta carta a todos los que Dios el Padre ama y ha elegido, y que Jesucristo también cuida.'},
+    {tipo: 'versiculo', numero: 2, texto: 'Deseo que Dios los trate con mucha compasión y con abundante paz y amor.'},
+    {tipo: 'titulo', texto: 'Advertencia contra la mentira'},
+    {tipo: 'versiculo', numero: 3, texto: 'Amados hermanos en Cristo, hace tiempo que he querido escribirles acerca de la salvación que Dios nos ha dado. Ahora les escribo para pedirles que luchen y defiendan la enseñanza que Dios ha dado para siempre a su pueblo elegido.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Estoy preocupado, pues hay algunos que se han colado entre ustedes, y que los han engañado. Ellos dicen que Jesucristo no es nuestro único Señor y dueño, y que por eso no debemos obedecerle. Piensan que, como Dios nos ama tanto, no nos castigará por todo lo malo que hacemos. Con razón, desde hace mucho tiempo se dice en la Biblia que Dios castigará a esa gente.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Aunque ustedes ya lo saben, quiero recordarles que Dios, después de sacar de Egipto al pueblo de Israel, destruyó a los que no creyeron en él.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Así pasó también con los ángeles que rechazaron y abandonaron el lugar de honor que Dios les había dado. Dios los tiene atados para siempre con cadenas, y están encerrados en lugares oscuros, hasta que llegue el gran día del juicio final.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Algo parecido les sucedió a los que vivían en Sodoma y Gomorra, y en las ciudades cercanas. Los que vivían allí pecaron y practicaron todo tipo de relaciones sexuales prohibidas. Por eso Dios los castigó y los arrojó al fuego que nunca se apaga, para que sufran allí. Que esto sirva de advertencia para todos nosotros.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Lo mismo les va a pasar a los malvados de quienes les estoy hablando. Porque con sus locas ideas dañan su cuerpo, rechazan la autoridad de Dios e insultan a los ángeles.'},
+    {tipo: 'versiculo', numero: 9, texto: 'Ni siquiera Miguel, el jefe de los ángeles, se atrevió a hacer algo así. Cuando Miguel peleaba con el diablo para quitarle el cuerpo de Moisés, no lo insultó, sino que solo le dijo: «Que el Señor te castigue».'},
+    {tipo: 'versiculo', numero: 10, texto: 'Sin embargo, esta gente insulta hasta lo que no conoce. Se comportan como los animales, que conocen las cosas pero no las entienden, y por eso terminan destruyéndose a sí mismos.'},
+    {tipo: 'versiculo', numero: 11, texto: '¡Pobre gente! Se portan como Caín. Y por el afán de ganar dinero, cometen el mismo error que cometió Balaam. Son tan rebeldes que morirán como murió Coré.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Es una vergüenza que esas personas vayan a sus fiestas de amor, pues comen y beben sin ningún respeto. Son líderes que solo se preocupan de ellos mismos. Son como nubes sin agua, que el viento lleva de un lado a otro. Se parecen a los árboles que no dan fruto, pues han sido arrancados de raíz y están totalmente muertos.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Son gente violenta. Todos pueden ver lo malo que hacen, pues sus maldades son como la espuma de las violentas olas del mar. Son como estrellas perdidas, condenadas a viajar siempre en la más terrible oscuridad.'},
+    {tipo: 'versiculo', numero: 14, texto: 'Hace ya mucho tiempo Enoc, que fue el séptimo hombre después de Adán, habló de esta gente y dijo: «Miren, Dios viene acompañado de miles y miles de sus ángeles.'},
+    {tipo: 'versiculo', numero: 15, texto: 'Viene para castigar a todos los que hicieron el mal, y castigará a todos los pecadores que lo insultaron.»'},
+    {tipo: 'versiculo', numero: 16, texto: 'Esta gente se queja de todo, y lo critica todo. Solo quiere que se cumplan sus deseos egoístas. Habla con orgullo, y cuando habla bien de los demás, lo hace solo para aprovecharse de ellos.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Pero ustedes, queridos hermanos, acuérdense de lo que ya les habían dicho los apóstoles de nuestro Señor Jesucristo.'},
+    {tipo: 'versiculo', numero: 18, texto: 'Ellos les enseñaron que, en los últimos tiempos, habría gente burlona, que se dejaría controlar por sus malos deseos.'},
+    {tipo: 'versiculo', numero: 19, texto: 'Es esta clase de gente la que los obliga a pelearse y a dividirse, pues hace lo que quiere y no tiene el Espíritu de Dios.'},
+    {tipo: 'versiculo', numero: 20, texto: 'Pero ustedes, queridos hermanos, sigan confiando siempre en Dios. Esa confianza es muy especial. Cuando oren, dejen que el Espíritu Santo les diga lo que deben decir.'},
+    {tipo: 'versiculo', numero: 21, texto: 'Confíen todo el tiempo en el amor de Dios, y esperen el día en que nuestro Señor Jesucristo nos dará la vida eterna, pues él también nos ama mucho.'},
+    {tipo: 'versiculo', numero: 22, texto: 'Ayuden con amor a los que no están del todo seguros de su salvación .'},
+    {tipo: 'versiculo', numero: 23, texto: 'Rescaten a los que necesitan salvarse del infierno , y tengan compasión de los que necesitan ser compadecidos. Pero tengan mucho cuidado de no hacer el mismo mal que ellos hacen.'},
+    {tipo: 'versiculo', numero: 24, texto: 'Dios puede cuidarlos para que no hagan el mal, y también tiene poder para que ustedes puedan presentarse ante él sin pecado . Se presentarán ante él llenos de alegría, y limpios y sin mancha, como un vestido nuevo.'},
+    {tipo: 'titulo', texto: 'Algunos consejos'},
+    {tipo: 'versiculo', numero: 25, texto: 'Por eso, alaben a Dios nuestro Salvador . Por medio de nuestro Señor Jesucristo reconozcan su grandeza, poder y autoridad. Alabemos a Dios por todo esto ahora y siempre. Amén .'}
+  ]
+];

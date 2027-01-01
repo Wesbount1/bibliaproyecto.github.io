@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblia - Lectura</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.jpeg" type="image/x-icon">
+    <style>
+        body {
+            min-height: 100vh;
+            background: url('img/fondoazul.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+        p {
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #222;
+        }
+        span {
+            color: #0066cc;
+        }
+        a {
+            color: #fff;
+        }
+
+        /* Título de sección dentro del capítulo */
+        .titulo-seccion {
+            text-align: center;
+            font-style: italic;
+            color: #e0e0e0;
+            margin: 20px 0;
+            padding: 10px;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+
+        /* ===== Botón flotante menú (app style) ===== */
+        .btn-menu {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 2000;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 102, 204, 0.9);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .btn-menu:hover {
+            background: rgba(0, 102, 204, 1);
+            transform: scale(1.05);
+        }
+        .btn-menu.cerrado {
+            background: rgba(0, 102, 204, 0.7);
+        }
+
+        /* ===== Botón presentación ===== */
+        .btn-presentacion {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 2000;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 102, 204, 0.9);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .btn-presentacion:hover {
+            background: rgba(0, 102, 204, 1);
+            transform: scale(1.05);
+        }
+
+        /* ===== Selector de versión (flotante) ===== */
+        .btn-version {
+            position: fixed;
+            top: 15px;
+            left: 75px;
+            z-index: 2000;
+            background: rgba(0, 102, 204, 0.9);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.95em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+        .btn-version:hover {
+            background: rgba(0, 102, 204, 1);
+        }
+        .select-version {
+            position: fixed;
+            top: 75px;
+            left: 75px;
+            z-index: 2000;
+            background: rgba(255,255,255,0.95);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            min-width: 200px;
+            display: none;
+        }
+        .select-version.opened {
+            display: block;
+        }
+        .select-version select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95em;
+            background: #fff;
+        }
+        .select-version .btn-cerrar-select {
+            display: block;
+            width: 100%;
+            padding: 6px;
+            margin-top: 8px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .select-version .btn-cerrar-select:hover {
+            background: #d0d0d0;
+        }
+
+        /* ===== Panel lateral menú ===== */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1500;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+        .menu-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80%;
+            max-width: 400px;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 1600;
+            display: none;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            color: #222;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+        .menu-panel.abierto {
+            display: block;
+            transform: translateX(0);
+        }
+        .menu-overlay.abierto {
+            display: block;
+        }
+
+        .menu-header {
+            padding: 20px;
+            background: #0066cc;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        .btn-cerrar {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .select-version-menu {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .select-version-menu label {
+            display: block;
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        .select-version-menu select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95em;
+            background: #fff;
+        }
+
+        .menu-lista {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .menu-libro {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .menu-libro-header {
+            padding: 12px 20px;
+            background: #f5f5f5;
+            font-weight: bold;
+            color: #0066cc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .menu-libro-header.activo {
+            background: #dcefff;
+        }
+        .menu-libro-header .toggle {
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+        .menu-capitulos {
+            display: none;
+            padding: 0;
+            margin: 0;
+            background: #fff;
+        }
+        .menu-capitulos.mostrado {
+            display: block;
+        }
+        .menu-capitulos li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .menu-capitulos a {
+            display: block;
+            padding: 10px 20px 10px 40px;
+            color: #444;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.15s;
+        }
+        .menu-capitulos a:hover {
+            background: #e8f4ff;
+            color: #0066cc;
+        }
+        .menu-capitulos a.activo {
+            background: #dcefff;
+            color: #0066cc;
+            font-weight: bold;
+            border-left: 4px solid #0066cc;
+        }
+
+        /* ===== MODO PRESENTACIÓN ===== */
+        .presentacion-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #fff;
+            text-align: center;
+            padding: 40px 60px;
+            box-sizing: border-box;
+        }
+        .presentacion-overlay.abierto {
+            display: flex;
+        }
+        .presentacion-cerrar {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 3100;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .presentacion-cerrar:hover {
+            background: rgba(255,255,255,0.35);
+        }
+        .presentacion-referencia {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #00aaff;
+            margin-bottom: 80px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+        }
+        .presentacion-contenedor {
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .numero-versiculo {
+            color: #ffd700;
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.9);
+        }
+        .versiculo-grande {
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 1.25;
+            color: #ffffff;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.9);
+            margin: 0;
+            font-weight: 400;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+        }
+        .versiculo-grande.tam-mediano {
+            font-size: clamp(2.2rem, 8vw, 5rem);
+            padding: 18px 35px;
+        }
+        .versiculo-grande.tam-pequeno {
+            font-size: clamp(1.6rem, 6vw, 3.5rem);
+            padding: 15px 30px;
+        }
+        .titulo-seccion-presentacion {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #00aaff;
+            margin: 40px 0 20px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .presentacion-contador {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: #888;
+            background: rgba(255,255,255,0.12);
+            padding: 10px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .presentacion-controles {
+            position: fixed;
+            bottom: 150px;
+            left: 0;
+            width: 100%;
+            display: none;
+            justify-content: space-between;
+            padding: 0 60px;
+            box-sizing: border-box;
+            z-index: 3100;
+        }
+        .presentacion-controles.visible {
+            display: flex;
+        }
+        .btn-flecha {
+            background: rgba(255,255,255,0.18);
+            border: none;
+            color: #fff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+            backdrop-filter: blur(6px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-flecha:hover {
+            background: rgba(255,255,255,0.35);
+            transform: scale(1.08);
+        }
+        .btn-flecha:active {
+            transform: scale(0.95);
+        }
+        .btn-flecha:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .menu-panel {
+                width: 85%;
+            }
+            .btn-version {
+                left: 75px;
+                top: 15px;
+                font-size: 0.85em;
+                padding: 6px 12px;
+            }
+            .select-version {
+                top: 75px;
+                left: 75px;
+                min-width: 160px;
+            }
+            .presentacion-overlay {
+                padding: 30px 20px;
+            }
+            .presentacion-referencia {
+                margin-bottom: 50px;
+            }
+            .presentacion-controles {
+                bottom: 120px;
+                padding: 0 20px;
+            }
+            .btn-flecha {
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante menú -->
+    <button class="btn-menu" id="btn-menu" title="Menú de libros">☰</button>
+
+    <!-- Selector de versión flotante -->
+    <button class="btn-version" id="btn-version" title="Seleccionar versión">📚 RVR1960</button>
+    <div class="select-version" id="select-version">
+        <select id="lista-versiones"></select>
+        <button class="btn-cerrar-select" id="btn-cerrar-select">Cerrar</button>
+    </div>
+
+    <!-- Botón presentación -->
+    <button class="btn-presentacion" id="btn-presentacion" title="Modo presentación">▣</button>
+
+    <!-- Overlay menú -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- Panel lateral menú -->
+    <div class="menu-panel" id="menu-panel">
+        <div class="menu-header">
+            <h2>Biblia Beta</h2>
+            <button class="btn-cerrar" id="btn-cerrar-menu">&times;</button>
+        </div>
+        <div class="select-version-menu">
+            <label for="lista-versiones-menu">Versión:</label>
+            <select id="lista-versiones-menu"></select>
+        </div>
+        <ul class="menu-lista" id="menu-lista">
+            <li style="padding:20px; text-align:center; color:#666;">Cargando libros...</li>
+        </ul>
+    </div>
+
+    <h1 class="textwhite">Biblia Beta</h1>
+
+    <!-- Imagen al entrar a leer -->
+    <img src="img/biblia.jpeg" alt="Imagen bíblica" class="imagen-lectura">
+
+    <div class="texto">
+        <article>
+            <div class="textwhite"><h2 class="titulo-capitulo" id="titulo-capitulo"></h2></div>
+
+            <!-- Versículos y títulos se insertan aquí automáticamente -->
+            <div id="contenido"></div>
+
+            <div class="nav-capitulos">
+                <a id="btn-anterior" class="btn-nav">← Capítulo anterior</a>
+                <a id="btn-siguiente" class="btn-nav">Capítulo siguiente →</a>
+            </div>
+
+            <p style="margin-top: 40px; font-size: 0.9em; color: #666; text-align: center;">
+                <a href="buscador.html" style="color: #0066cc;">← Volver al buscador de libros</a>
+            </p>
+        </article>
+    </div>
+
+    <!-- ===== OVERLAY PRESENTACIÓN ===== -->
+    <div class="presentacion-overlay" id="presentacion-overlay">
+        <button class="presentacion-cerrar" id="btn-cerrar-presentacion">&times;</button>
+        <div class="presentacion-referencia" id="presentacion-referencia">Génesis 1</div>
+        <div class="presentacion-contenedor">
+            <span class="numero-versiculo" id="presentacion-numero">1</span>
+            <p class="versiculo-grande" id="presentacion-texto"></p>
+        </div>
+        <div class="presentacion-contador" id="presentacion-contador">Versículo 1 de 31</div>
+    </div>
+
+    <!-- Controles de presentación (ocultos hasta que se active el modo) -->
+    <div class="presentacion-controles" id="presentacion-controles">
+        <button class="btn-flecha" id="btn-presentacion-anterior" disabled>‹</button>
+        <button class="btn-flecha" id="btn-presentacion-siguiente">›</button>
+    </div>
+
+<script type="module">
+// ============ Variables globales ============
+const btnMenu = document.getElementById('btn-menu');
+const btnCerrar = document.getElementById('btn-cerrar-menu');
+const overlay = document.getElementById('menu-overlay');
+const panel = document.getElementById('menu-panel');
+const lista = document.getElementById('menu-lista');
+
+let menuAbierto = false;
+
+// Variables presentación
+const btnPresentacion = document.getElementById('btn-presentacion');
+const overlayPresentacion = document.getElementById('presentacion-overlay');
+const btnCerrarPresentacion = document.getElementById('btn-cerrar-presentacion');
+const btnAntPres = document.getElementById('btn-presentacion-anterior');
+const btnSigPres = document.getElementById('btn-presentacion-siguiente');
+const refPres = document.getElementById('presentacion-referencia');
+const numPres = document.getElementById('presentacion-numero');
+const textoPres = document.getElementById('presentacion-texto');
+const contenedorVersiculo = document.querySelector('.presentacion-contenedor');
+const contadorPres = document.getElementById('presentacion-contador');
+
+let presentacionAbierta = false;
+let indiceItemActual = 0;
+let totalItems = 0;
+let datosItems = [];
+let libroActual = '';
+let capituloActual = 1;
+let versionActual = 'rvr1960';
+
+// Versiones disponibles con sus nombres amigables
+const versiones = {
+    'rvr1960': 'Reina Valera 1960',
+    'nvi': 'Nueva Versión Internacional',
+    'nbla': 'Nueva Biblia de las Américas',
+    'ntv': 'Nueva Traducción Viviente',
+    'dhh94': 'Dios Habla Hoy 1994',
+    'dhh94i': 'Dios Habla Hoy Inicial',
+    'lbla': 'La Biblia de las Américas',
+    'rva2015': 'Reina Valera Actualizada 2015',
+    'rvc': 'Reina Valera Contemporánea',
+    'tla': 'Traducción en Lenguaje Actual',
+    'tlai': 'Traducción en Lenguaje Actual Inicial'
+};
+
+// ============ Abrir / Cerrar menú ============
+function abrirMenu() {
+    overlay.classList.add('abierto');
+    panel.classList.add('abierto');
+    btnMenu.textContent = '✕';
+    btnMenu.classList.add('cerrado');
+    menuAbierto = true;
+}
+
+function cerrarMenu() {
+    overlay.classList.remove('abierto');
+    panel.classList.remove('abierto');
+    btnMenu.textContent = '☰';
+    btnMenu.classList.remove('cerrado');
+    menuAbierto = false;
+}
+
+btnMenu.addEventListener('click', () => {
+    if (menuAbierto) cerrarMenu();
+    else abrirMenu();
+});
+
+btnCerrar.addEventListener('click', cerrarMenu);
+overlay.addEventListener('click', cerrarMenu);
+
+// ============ Selector de versión flotante ============
+const btnVersion = document.getElementById('btn-version');
+const selectVersionPanel = document.getElementById('select-version');
+const listaVersiones = document.getElementById('lista-versiones');
+const btnCerrarSelect = document.getElementById('btn-cerrar-select');
+const listaVersionesMenu = document.getElementById('lista-versiones-menu');
+
+let selectAbierto = false;
+
+function llenarSelectores() {
+    listaVersiones.innerHTML = '';
+    listaVersionesMenu.innerHTML = '';
+
+    for (const [clave, nombre] of Object.entries(versiones)) {
+        const opcion1 = document.createElement('option');
+        opcion1.value = clave;
+        opcion1.textContent = nombre;
+        if (clave === versionActual) opcion1.selected = true;
+        listaVersiones.appendChild(opcion1);
+
+        const opcion2 = document.createElement('option');
+        opcion2.value = clave;
+        opcion2.textContent = nombre;
+        if (clave === versionActual) opcion2.selected = true;
+        listaVersionesMenu.appendChild(opcion2);
+    }
+
+    btnVersion.textContent = `📚 ${versiones[versionActual]}`;
+}
+
+function toggleSelectVersion() {
+    selectAbierto = !selectAbierto;
+    if (selectAbierto) {
+        selectVersionPanel.classList.add('opened');
+    } else {
+        selectVersionPanel.classList.remove('opened');
+    }
+}
+
+btnVersion.addEventListener('click', toggleSelectVersion);
+btnCerrarSelect.addEventListener('click', toggleSelectVersion);
+
+listaVersiones.addEventListener('change', async (e) => {
+    versionActual = e.target.value;
+    llenarSelectores();
+    cerrarMenu();
+    cargarLibro();
+    await cargarMenu();
+    selectVersionPanel.classList.remove('opened');
+    selectAbierto = false;
+});
+
+listaVersionesMenu.addEventListener('change', async (e) => {
+    versionActual = e.target.value;
+    llenarSelectores();
+    cerrarMenu();
+    cargarLibro();
+    await cargarMenu();
+});
+
+// ============ Presentación ============
+function abrirPresentacion() {
+    if (!datosItems || datosItems.length === 0) return;
+    indiceItemActual = 0;
+    presentacionAbierta = true;
+    overlayPresentacion.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('presentacion-controles').classList.add('visible');
+    renderizarItemPresentacion();
+}
+
+function cerrarPresentacion() {
+    presentacionAbierta = false;
+    overlayPresentacion.classList.remove('abierto');
+    document.body.style.overflow = '';
+    document.getElementById('presentacion-controles').classList.remove('visible');
+}
+
+function ajustarTamanioPorLongitud(textoElem, texto) {
+    const largo = texto.length;
+    textoElem.classList.remove('tam-mediano', 'tam-pequeno');
+    if (largo > 250) {
+        textoElem.classList.add('tam-pequeno');
+    } else if (largo > 140) {
+        textoElem.classList.add('tam-mediano');
+    }
+}
+
+function renderizarItemPresentacion() {
+    if (!datosItems || datosItems.length === 0) return;
+
+    const item = datosItems[indiceItemActual];
+    const nombreLibro = libroActual.charAt(0).toUpperCase() + libroActual.slice(1).replace(/_/g, ' ');
+
+    // Actualizar referencia del libro/capítulo
+    if (refPres) refPres.textContent = `${nombreLibro} ${capituloActual}`;
+
+    if (item.tipo === 'titulo') {
+        // Mostrar título de sección en presentación
+        if (numPres) numPres.style.display = 'none';
+        if (textoPres) textoPres.style.display = 'none';
+        if (contenedorVersiculo) contenedorVersiculo.style.display = 'none';
+        
+        const contenedorTitulo = document.querySelector('.presentacion-contenedor');
+        if (contenedorTitulo) {
+            contenedorTitulo.innerHTML = `<p class="titulo-seccion-presentacion">${item.texto}</p>`;
+        }
+        if (contadorPres) contadorPres.textContent = `Elemento ${indiceItemActual + 1} de ${totalItems}`;
+        
+        if (btnAntPres) btnAntPres.disabled = indiceItemActual === 0;
+        if (btnSigPres) btnSigPres.disabled = indiceItemActual === totalItems - 1;
+        return;
+    }
+
+    // Es un versículo - mostrar estructura
+    if (numPres) numPres.style.display = 'block';
+    if (textoPres) textoPres.style.display = 'block';
+    if (contenedorVersiculo) contenedorVersiculo.style.display = 'flex';
+    
+    // Recrear los elementos dentro del contenedor de versículo
+    if (contenedorVersiculo) {
+        contenedorVersiculo.innerHTML = `<span class="numero-versiculo">${item.numero}</span><p class="versiculo-grande"></p>`;
+    }
+    
+    // Obtener las referencias actualizadas del DOM después de cambiar el innerHTML
+    const numElem = document.querySelector('.numero-versiculo');
+    const textoElem = document.querySelector('.versiculo-grande');
+
+    if (numElem) numElem.textContent = item.numero;
+    if (textoElem) textoElem.textContent = item.texto;
+    
+    // Actualizar contadores globales
+    if (numPres) numPres.textContent = item.numero;
+    if (textoPres) textoPres.textContent = item.texto;
+    if (contadorPres) contadorPres.textContent = `Versículo ${item.numero} de ${totalItems}`;
+
+    if (textoElem) ajustarTamanioPorLongitud(textoElem, item.texto);
+
+    if (btnAntPres) btnAntPres.disabled = indiceItemActual === 0;
+    if (btnSigPres) btnSigPres.disabled = indiceItemActual === totalItems - 1;
+}
+
+function siguienteItem() {
+    if (indiceItemActual < totalItems - 1) {
+        indiceItemActual++;
+        renderizarItemPresentacion();
+    }
+}
+
+function anteriorItem() {
+    if (indiceItemActual > 0) {
+        indiceItemActual--;
+        renderizarItemPresentacion();
+    }
+}
+
+btnPresentacion.addEventListener('click', abrirPresentacion);
+btnCerrarPresentacion.addEventListener('click', cerrarPresentacion);
+btnAntPres.addEventListener('click', anteriorItem);
+btnSigPres.addEventListener('click', siguienteItem);
+
+document.addEventListener('keydown', (e) => {
+    if (!presentacionAbierta) return;
+    if (e.key === 'Escape') cerrarPresentacion();
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') siguienteItem();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') anteriorItem();
+});
+
+// ============ Cargar menú de libros con capítulos ============
+const libros = [
+    'genesis','exodo','levitico','numeros','deuteronomio','josue','jueces','rut',
+    '1_samuel','2_samuel','1_reyes','2_reyes','1_cronicas','2_cronicas','esdras','nehemias',
+    'ester','job','salmos','proverbios','eclesiastes','cantares','isaias','jeremias',
+    'lamentaciones','ezequiel','daniel','oseas','joel','amos','abdias','jonas',
+    'miqueas','nahum','sofonias','zacarias','malaquias','mateo','marcos','lucas','juan',
+    'hechos','romanos','1_corintios','2_corintios','efesios','colosenses',
+    '1_tesalonicenses','2_tesalonicenses','1_timoteo','2_timoteo','tito','hebreos',
+    'santiago','1_pedro','2_pedro','1_juan','2_juan','3_juan','judas','apocalipsis'
+];
+
+const nombresLibros = {
+    'genesis':'Génesis','exodo':'Éxodo','levitico':'Levítico','numeros':'Números',
+    'deuteronomio':'Deuteronomio','josue':'Josué','jueces':'Jueces','rut':'Rut',
+    '1_samuel':'1 Samuel','2_samuel':'2 Samuel','1_reyes':'1 Reyes','2_reyes':'2 Reyes',
+    '1_cronicas':'1 Crónicas','2_cronicas':'2 Crónicas','esdras':'Esdras','nehemias':'Nehemías',
+    'ester':'Ester','job':'Job','salmos':'Salmos','proverbios':'Proverbios',
+    'eclesiastes':'Eclesiastés','cantares':'Cantares','isaias':'Isaías','jeremias':'Jeremías',
+    'lamentaciones':'Lamentaciones','ezequiel':'Ezequiel','daniel':'Daniel','oseas':'Oseas',
+    'joel':'Joel','amos':'Amós','abdias':'Abdías','jonas':'Jonás','miqueas':'Miqueas',
+    'nahum':'Nahúm','sofonias':'Sofonías','zacarias':'Zacarías','malaquias':'Malaquías',
+    'mateo':'Mateo','marcos':'Marcos','lucas':'Lucas','juan':'Juan','hechos':'Hechos',
+    'romanos':'Romanos','1_corintios':'1 Corintios','2_corintios':'2 Corintios','efesios':'Efesios',
+    'colosenses':'Colosenses','1_tesalonicenses':'1 Tesalonicenses','2_tesalonicenses':'2 Tesalonicenses',
+    '1_timoteo':'1 Timoteo','2_timoteo':'2 Timoteo','tito':'Tito','hebreos':'Hebreos',
+    'santiago':'Santiago','1_pedro':'1 Pedro','2_pedro':'2 Pedro','1_juan':'1 Juan',
+    '2_juan':'2 Juan','3_juan':'3 Juan','judas':'Judas','apocalipsis':'Apocalipsis'
+};
+
+const params = new URLSearchParams(location.search);
+libroActual = params.get('libro') || 'genesis';
+capituloActual = parseInt(params.get('capitulo')) || 1;
+versionActual = params.get('version') || 'rvr1960';
+
+async function cargarMenu() {
+    lista.innerHTML = '';
+    for (const nombre of libros) {
+        try {
+            const response = await fetch(`data/${versionActual}/${nombre}.js`);
+            if (!response.ok) continue;
+            let texto = await response.text();
+            texto = texto.replace(/^export default\s*/, '').replace(/;\s*$/, '');
+            const capitulos = eval(texto);
+            const total = capitulos.length;
+
+            const li = document.createElement('li');
+            li.className = 'menu-libro';
+
+            const header = document.createElement('div');
+            header.className = 'menu-libro-header';
+            header.dataset.libro = nombre;
+            header.dataset.total = total;
+            header.innerHTML = `
+                <span>${nombresLibros[nombre]}</span>
+                <span class="toggle">▼</span>
+            `;
+
+            if (nombre === libroActual) {
+                header.classList.add('activo');
+            }
+
+            const caps = document.createElement('ul');
+            caps.className = 'menu-capitulos';
+            caps.dataset.libro = nombre;
+            caps.dataset.total = total;
+
+            li.appendChild(header);
+            li.appendChild(caps);
+            lista.appendChild(li);
+
+            header.addEventListener('click', (e) => {
+                if (caps.classList.contains('mostrado')) {
+                    caps.classList.remove('mostrado');
+                    header.querySelector('.toggle').textContent = '▼';
+                } else {
+                    document.querySelectorAll('.menu-capitulos.mostrado').forEach(c => {
+                        c.classList.remove('mostrado');
+                        const h = c.previousElementSibling;
+                        if (h && h.querySelector('.toggle')) h.querySelector('.toggle').textContent = '▼';
+                    });
+                    caps.classList.add('mostrado');
+                    header.querySelector('.toggle').textContent = '▲';
+
+                    if (caps.children.length === 0) {
+                        let html = '';
+                        for (let i = 1; i <= total; i++) {
+                            const clase = (nombre === libroActual && i === capituloActual) ? 'activo' : '';
+                            html += `<li><a href="capitulo.html?libro=${nombre}&capitulo=${i}&version=${versionActual}" class="${clase}">Capítulo ${i}</a></li>`;
+                        }
+                        caps.innerHTML = html;
+
+                        caps.querySelectorAll('a').forEach(a => {
+                            a.addEventListener('click', () => {
+                                cerrarMenu();
+                            });
+                        });
+                    }
+
+                    if (nombre === libroActual) {
+                        const enlace = caps.querySelector(`a[href*="capitulo=${capituloActual}"]`);
+                        if (enlace) enlace.classList.add('activo');
+                    }
+                }
+            });
+        } catch (e) {
+            console.error('Error cargando ' + nombre, e);
+        }
+    }
+}
+
+// ============ Cargar el capítulo actual ============
+async function cargarLibro() {
+    try {
+        const response = await fetch(`data/${versionActual}/${libroActual}.js`);
+        if (!response.ok) throw new Error('No se encontró el libro: ' + libroActual + ' en versión ' + versionActual);
+
+        let texto = await response.text();
+        texto = texto.replace(/^export default\s*/, '').replace(/;\s*$/, '');
+        const capitulos = eval(texto);
+        const datosCapitulo = capitulos[capituloActual - 1];
+
+        if (!datosCapitulo) {
+            document.getElementById('contenido').innerHTML = '<p style="color:red;">Capítulo no encontrado.</p>';
+            return;
+        }
+
+        datosItems = datosCapitulo;
+        totalItems = datosCapitulo.length;
+
+        const nombreLibro = libroActual.charAt(0).toUpperCase() + libroActual.slice(1).replace(/_/g, ' ');
+        document.getElementById('titulo-capitulo').textContent = `${nombreLibro} ${capituloActual}`;
+
+        const contenedor = document.getElementById('contenido');
+        let html = '';
+
+        datosCapitulo.forEach((item, i) => {
+            if (item.tipo === 'titulo') {
+                html += `<div class="titulo-seccion">${item.texto}</div>\n`;
+            } else {
+                const numero = item.numero;
+                html += `<p><span>${numero}</span> ${item.texto}</p>\n`;
+            }
+        });
+
+        contenedor.innerHTML = html;
+
+        const btnAnt = document.getElementById('btn-anterior');
+        const btnSig = document.getElementById('btn-siguiente');
+
+        if (capituloActual > 1) {
+            btnAnt.href = `capitulo.html?libro=${libroActual}&capitulo=${capituloActual - 1}&version=${versionActual}`;
+            btnAnt.style.display = 'inline-block';
+        } else {
+            btnAnt.style.display = 'none';
+        }
+
+        if (capituloActual < capitulos.length) {
+            btnSig.href = `capitulo.html?libro=${libroActual}&capitulo=${capituloActual + 1}&version=${versionActual}`;
+            btnSig.style.display = 'inline-block';
+        } else {
+            btnSig.style.display = 'none';
+        }
+
+    } catch (error) {
+        document.getElementById('contenido').innerHTML = `<p style="color:red;">Error cargando el capítulo: ${error.message}</p>`;
+    }
+}
+
+// Inicializar
+llenarSelectores();
+cargarMenu();
+cargarLibro();
+</script>
+
+</body>
+</html>

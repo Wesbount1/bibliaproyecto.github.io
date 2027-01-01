@@ -1,0 +1,60 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Dios ama a su pueblo'},
+    {tipo: 'versiculo', numero: 3, texto: 'Yo soy Malaquías. Dios me dio la orden de comunicarles a ustedes, los israelitas, este mensaje:'},
+    {tipo: 'versiculo', numero: 4, texto: 'Si los descendientes de Esaú intentan reconstruir su país, yo les aseguro que volveré a destruir lo que ellos construyan. La tierra de Esaú será conocida como “el país de la maldad”, y su pueblo será conocido como “el pueblo con el que Dios siempre está enojado”. Yo soy el Dios todopoderoso, y les juró que así será.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Ustedes lo verán con sus propios ojos, y entonces dirán: “¡La grandeza de nuestro Dios va más allá de nuestras fronteras!”»'},
+    {tipo: 'versiculo', numero: 8, texto: 'Sacerdotes , nuestro poderoso Dios me manda a decirles a ustedes:'},
+    {tipo: 'versiculo', numero: 9, texto: '»¿Y después de presentarme esa clase de ofrendas, todavía esperan que yo los escuche y les tenga compasión? Pues yo soy el Dios todopoderoso y quiero que les quede claro lo siguiente:'},
+    {tipo: 'versiculo', numero: 10, texto: '¡Prefiero que se cierren las puertas de mi templo! Ya no me traigan esta clase de ofrendas, porque estoy muy molesto con ustedes y no se las voy a aceptar.'},
+    {tipo: 'versiculo', numero: 11, texto: '»En todas las naciones del mundo hay quienes reconocen mi grandeza, y por eso me presentan ofrendas aceptables.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Pero ustedes los sacerdotes hacen todo lo contrario: me faltan al respeto, y desprecian mi altar y las ofrendas que allí se me presentan».'},
+    {tipo: 'titulo', texto: 'Mensaje contra los sacerdotes'},
+    {tipo: 'versiculo', numero: 13, texto: 'Ustedes los sacerdotes se quejan, y dicen:'},
+    {tipo: 'versiculo', numero: 14, texto: '¡Maldito sea el que me prometa uno de sus mejores animales, y luego me presente un animal defectuoso! ¡Yo soy el gran Rey, y todas las naciones me respetan! Yo soy el Dios todopoderoso, y les juro que así lo haré.'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Dios castigará a los sacerdotes'},
+    {tipo: 'versiculo', numero: 1, texto: '»Esta advertencia va para ustedes, los sacerdotes :'},
+    {tipo: 'versiculo', numero: 3, texto: 'Si no me obedecen ni aprenden a respetarme, yo los maldeciré. Si no me sirven con sinceridad, cambiaré en maldición mis bendiciones para ustedes. Además, les quitaré el poder y les untaré en la cara el estiércol de los animales que me ofrecen. ¡Entonces los barrerán a ustedes junto con ese estiércol! Yo soy el Dios todopoderoso, y les juro que así lo haré.'},
+    {tipo: 'versiculo', numero: 5, texto: '»Si les advierto esto, es para que sepan que quiero cumplir el pacto que hice con Leví, el antepasado de ustedes. Con ese pacto me comprometí a darle vida y paz; Leví, por su parte, se comprometió a respetarme y honrarme, y así lo hizo. Yo soy el Dios todopoderoso, y les juro que así fue.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Leví nunca engañó a la gente, sino que les enseñó la verdad; siempre vivió en armonía conmigo, y fue una persona tan honesta que a muchos los apartó de la maldad.'},
+    {tipo: 'versiculo', numero: 7, texto: '»Ustedes los sacerdotes son mis mensajeros. Su deber es enseñar mis mandamientos a los que me buscan.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Pero ustedes han dejado de hacer el bien; con su mal ejemplo han hecho pecar a mucha gente, y han desobedecido el pacto que hice con Leví. Yo soy el Dios todopoderoso, y les juro que así es.'},
+    {tipo: 'versiculo', numero: 9, texto: '»Si yo he hecho que el pueblo los desprecie y les pierda el respeto, es porque ustedes no me han obedecido, ni tratan con justicia a todos por igual».'},
+    {tipo: 'versiculo', numero: 10, texto: 'Yo, Malaquías, les digo:'},
+    {tipo: 'versiculo', numero: 11, texto: '¡Todos en Judá y en Israel hemos sido infieles a Dios! ¡Todos hemos hecho actos vergonzosos en Jerusalén, en el templo mismo que Dios tanto ama! Los hombres de Judá se casan con mujeres que adoran a otros dioses,'},
+    {tipo: 'versiculo', numero: 14, texto: 'y todavía se preguntan por qué Dios ya no recibe con gusto sus ofrendas . Pues ahora, ¡que acabe Dios con quienes hacen eso, no importa que le traigan ofrendas y que llenen de lágrimas su altar! ¡Y que acabe también con quienes ven esto y no hacen nada para impedirlo!'},
+    {tipo: 'titulo', texto: 'Los matrimonios mixtos'},
+    {tipo: 'versiculo', numero: 16, texto: 'Nuestro Dios nos creó para que fuéramos un solo cuerpo y un solo espíritu. Nos creó así para que fuéramos un pueblo consagrado a él. Nuestro Dios odia a quienes son violentos y abandonan a su esposa. Por lo tanto, ¡tengan cuidado y no le sean infieles a su esposa!'},
+    {tipo: 'versiculo', numero: 17, texto: '»Nuestro Dios ya está cansado de sus quejas. Y lo cansan cuando dicen que Dios no es justo porque ve con buenos ojos a los malvados».'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Dios enviará a su mensajero'},
+    {tipo: 'versiculo', numero: 2, texto: 'El Dios todopoderoso ha dicho:'},
+    {tipo: 'versiculo', numero: 4, texto: 'Cuando llegue, se sentará a borrar los pecados de los descendientes de Leví, como si purificara oro y plata en el fuego. Así ellos podrán presentar las ofrendas de la gente de Judá y de Jerusalén. Las presentarán como a mí me agrada, y yo las recibiré con alegría, como antes las recibía».'},
+    {tipo: 'versiculo', numero: 5, texto: 'El Dios todopoderoso ha dicho:'},
+    {tipo: 'versiculo', numero: 6, texto: '»Óiganme, israelitas: Si ustedes no han sido destruidos es porque yo soy el Dios todopoderoso y mi amor no cambia.'},
+    {tipo: 'titulo', texto: 'Dios juzgará a su pueblo'},
+    {tipo: 'versiculo', numero: 7, texto: 'En cambio ustedes, desde los días de sus antepasados , siempre han desobedecido mis mandamientos . Pero si ustedes se arrepienten y vuelven a mí, yo también me volveré a ustedes. Yo soy el Dios todopoderoso, y les aseguro que así lo haré.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Yo les respondo: “No es fácil que alguien me robe; sin embargo, ¡ustedes me han robado!”'},
+    {tipo: 'versiculo', numero: 9, texto: 'Todos ustedes, como nación, me han robado; por eso yo los maldigo a todos ustedes, también como nación.'},
+    {tipo: 'versiculo', numero: 10, texto: '»Traigan a mi templo sus diezmos, y échenlos en el cofre de las ofrendas; así no les faltará alimento. ¡Pónganme a prueba con esto! Verán que abriré las ventanas del cielo, y les enviaré abundantes lluvias.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Además, alejaré de sus campos las plagas de insectos que destruyen sus cosechas y sus viñedos. Tendrán entonces un país muy hermoso, y todas las naciones los considerarán muy dichosos. Yo soy el Dios todopoderoso, y les juro que así lo haré.'},
+    {tipo: 'versiculo', numero: 13, texto: '»Pero ustedes hablan mal de mí, y todavía preguntan: “¿Y qué de malo hemos dicho?”'},
+    {tipo: 'versiculo', numero: 14, texto: 'Pues esto es lo que han dicho: “No vale la pena servir al Dios todopoderoso. Aun si pecamos contra él, no tiene caso que nos pongamos tristes, ni vale la pena obedecer sus mandamientos.'},
+    {tipo: 'versiculo', numero: 15, texto: 'Bien sabemos que los orgullosos viven felices, y que a los malvados siempre les va bien; nunca les pasa nada malo, ni siquiera cuando ofenden a Dios y lo ponen a prueba”».'},
+    {tipo: 'versiculo', numero: 16, texto: 'Cuando los que adoran a Dios y lo respetan oyeron lo que Dios dijo, hablaron entre sí. Dios se dio cuenta de esto, y les prestó atención, y entonces mandó que se anotaran en un libro sus nombres para recordarlos.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Además, Dios dijo acerca de ellos:'},
+    {tipo: 'versiculo', numero: 18, texto: 'Entonces ustedes verán, una vez más, que hay diferencia entre el bueno y el malo, entre el que adora a Dios y el que no lo adora».'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Dios juzga a su pueblo'},
+    {tipo: 'versiculo', numero: 1, texto: '1 (3.19) Dios dice:'},
+    {tipo: 'versiculo', numero: 2, texto: '2 (3.20) »Para ustedes, que me respetan,'},
+    {tipo: 'versiculo', numero: 3, texto: '3 (3.21) Ya tengo preparado ese día,'},
+    {tipo: 'versiculo', numero: 4, texto: '4 (3.22) »Israelitas,'},
+    {tipo: 'versiculo', numero: 5, texto: '5 (3.23) »Antes de que llegue el día'},
+    {tipo: 'versiculo', numero: 6, texto: '6 (3.24) Él hará que los padres'}
+  ]
+];

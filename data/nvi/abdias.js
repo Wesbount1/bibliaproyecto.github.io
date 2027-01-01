@@ -1,0 +1,31 @@
+export default [
+  [
+    {tipo: 'versiculo', numero: 1, texto: 'Visión de Abdías.'},
+    {tipo: 'titulo', texto: 'Orgullo y caída de Edom'},
+    {tipo: 'titulo', texto: '1-4'},
+    {tipo: 'titulo', texto: '–'},
+    {tipo: 'titulo', texto: 'Jer 49:14-16'},
+    {tipo: 'titulo', texto: '5-6'},
+    {tipo: 'titulo', texto: 'Jer 49:9-10'},
+    {tipo: 'versiculo', numero: 2, texto: '«Te haré pequeño entre las naciones,'},
+    {tipo: 'versiculo', numero: 3, texto: 'La soberbia de tu corazón te ha engañado.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Aunque vueles a lo alto como águila,'},
+    {tipo: 'versiculo', numero: 5, texto: '«Si vinieran a ti ladrones'},
+    {tipo: 'versiculo', numero: 6, texto: '¡Pero a ti, Esaú, te saquearán!'},
+    {tipo: 'versiculo', numero: 7, texto: 'Hasta la frontera te expulsarán'},
+    {tipo: 'versiculo', numero: 8, texto: '»¿Acaso no destruiré yo en aquel día'},
+    {tipo: 'versiculo', numero: 9, texto: '«Ciudad de Temán, tus guerreros temblarán de miedo,'},
+    {tipo: 'versiculo', numero: 10, texto: 'Por la violencia hecha contra tu hermano Jacob,'},
+    {tipo: 'versiculo', numero: 11, texto: 'En el día que te mantuviste al margen,'},
+    {tipo: 'versiculo', numero: 12, texto: 'No debiste reírte de tu hermano en su mal día,'},
+    {tipo: 'versiculo', numero: 13, texto: 'No debiste entrar por la puerta de mi pueblo'},
+    {tipo: 'versiculo', numero: 14, texto: 'No debiste aguardar en los cruces de caminos'},
+    {tipo: 'versiculo', numero: 15, texto: '»Porque cercano está el día del Señor'},
+    {tipo: 'versiculo', numero: 16, texto: 'Pues sin duda que, así como ustedes'},
+    {tipo: 'versiculo', numero: 17, texto: 'Pero en el monte Sión habrá liberación'},
+    {tipo: 'versiculo', numero: 18, texto: 'Los descendientes de Jacob serán fuego'},
+    {tipo: 'versiculo', numero: 19, texto: 'Los del Néguev poseerán'},
+    {tipo: 'versiculo', numero: 20, texto: 'Los exiliados, este ejército de israelitas'},
+    {tipo: 'versiculo', numero: 21, texto: 'Los libertadores subirán al monte Sión'}
+  ]
+];

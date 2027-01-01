@@ -1,0 +1,63 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Jonás desobedece al'},
+    {tipo: 'titulo', texto: 'Señor'},
+    {tipo: 'versiculo', numero: 1, texto: 'La palabra del Señor vino a Jonás, hijo de Amitay:'},
+    {tipo: 'versiculo', numero: 2, texto: '«Levántate y ve a la gran ciudad de Nínive y proclama contra ella que su maldad ha llegado hasta mi presencia».'},
+    {tipo: 'versiculo', numero: 3, texto: 'Pero Jonás huyó del Señor y se dirigió a Tarsis. Bajó a Jope, donde encontró un barco que zarpaba rumbo a Tarsis, pagó su pasaje y se embarcó con los que iban a esa ciudad, huyendo así del Señor .'},
+    {tipo: 'versiculo', numero: 4, texto: 'Pero el Señor lanzó sobre el mar un fuerte viento y se desencadenó una tormenta tan violenta que el barco amenazaba con hacerse pedazos.'},
+    {tipo: 'versiculo', numero: 5, texto: 'Todos los marineros tenían miedo y cada uno clamaba a su dios. Y arrojaron el cargamento al mar para aligerar el barco.'},
+    {tipo: 'versiculo', numero: 6, texto: 'El capitán del barco se le acercó y dijo:'},
+    {tipo: 'versiculo', numero: 7, texto: 'Los marineros, por su parte, se dijeron unos a otros:'},
+    {tipo: 'versiculo', numero: 8, texto: 'Entonces preguntaron:'},
+    {tipo: 'versiculo', numero: 9, texto: '—Soy hebreo y temo al Señor , Dios del cielo, que hizo el mar y la tierra firme —respondió.'},
+    {tipo: 'versiculo', numero: 10, texto: 'Al oír esto los marineros se aterraron aún más y, como sabían que Jonás huía del Señor , pues él mismo lo había contado, le dijeron:'},
+    {tipo: 'versiculo', numero: 11, texto: 'Pero el mar se iba enfureciendo más y más, así que preguntaron:'},
+    {tipo: 'versiculo', numero: 12, texto: '—Tómenme y láncenme al mar, verán que el mar se calmará —les respondió—. Yo sé bien que por mi culpa se ha desatado sobre ustedes esta terrible tormenta.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Sin embargo, en un intento por regresar a tierra firme, los marineros se pusieron a remar con todas sus fuerzas; pero, como el mar se enfurecía más y más contra ellos, no lo consiguieron.'},
+    {tipo: 'versiculo', numero: 14, texto: 'Entonces clamaron al Señor : «Oh Señor , tú haces lo que quieres. No nos hagas perecer por quitarle la vida a este hombre ni nos hagas responsables de la muerte de un inocente».'},
+    {tipo: 'versiculo', numero: 15, texto: 'Así que tomaron a Jonás, lo lanzaron al agua y la furia del mar se aplacó.'},
+    {tipo: 'versiculo', numero: 16, texto: 'Al ver esto, se apoderó de ellos un profundo temor al Señor y le ofrecieron un sacrificio e hicieron promesas.'},
+    {tipo: 'versiculo', numero: 17, texto: 'El Señor , por su parte, dispuso un enorme pez para que se tragara a Jonás, quien pasó tres días y tres noches en su vientre.'}
+  ],
+  [
+    {tipo: 'versiculo', numero: 1, texto: 'Entonces Jonás oró al Señor su Dios desde el vientre del pez.'},
+    {tipo: 'versiculo', numero: 2, texto: 'Dijo:'},
+    {tipo: 'versiculo', numero: 3, texto: 'A lo profundo me arrojaste,'},
+    {tipo: 'versiculo', numero: 4, texto: 'Y pensé: “He sido expulsado'},
+    {tipo: 'versiculo', numero: 5, texto: 'Las aguas me llegaban hasta el cuello,'},
+    {tipo: 'versiculo', numero: 6, texto: 'arrastrándome a los cimientos de las montañas.'},
+    {tipo: 'versiculo', numero: 7, texto: '»Al sentir que se me iba la vida,'},
+    {tipo: 'versiculo', numero: 8, texto: '»Los que siguen a ídolos vanos'},
+    {tipo: 'versiculo', numero: 9, texto: 'Yo, en cambio, te ofreceré sacrificios'},
+    {tipo: 'versiculo', numero: 10, texto: 'Entonces el Señor dio una orden y el pez vomitó a Jonás en tierra firme.'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Jonás obedece al'},
+    {tipo: 'titulo', texto: 'Señor'},
+    {tipo: 'versiculo', numero: 1, texto: 'La palabra del Señor vino por segunda vez a Jonás:'},
+    {tipo: 'versiculo', numero: 2, texto: '«Levántate y ve a la gran ciudad de Nínive y proclámale el mensaje que te voy a dar».'},
+    {tipo: 'versiculo', numero: 3, texto: 'Jonás se levantó y se encaminó a Nínive, como el Señor le ordenó. Nínive era una ciudad tan grande que se necesitaban tres días para recorrerla.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Jonás entró en la ciudad y la recorrió todo un día, mientras proclamaba: «¡Dentro de cuarenta días Nínive será destruida!».'},
+    {tipo: 'versiculo', numero: 5, texto: 'Y los ninivitas creyeron a Dios, proclamaron ayuno y, desde el mayor hasta el menor, se vistieron con ropa áspera en señal de arrepentimiento.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Cuando el rey de Nínive se enteró del mensaje, se levantó de su trono, se quitó su manto real, se vistió con ropa áspera y se sentó sobre ceniza.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Luego mandó que se pregonara en Nínive:'},
+    {tipo: 'versiculo', numero: 8, texto: 'Personas y animales vestirán telas ásperas y clamarán a Dios con todas sus fuerzas. Ordena así mismo que cada uno se convierta de su mal camino y de sus hechos violentos.'},
+    {tipo: 'versiculo', numero: 9, texto: '¡Quién sabe! Tal vez Dios cambie de parecer y aplaque el ardor de su ira, y no perezcamos».'},
+    {tipo: 'versiculo', numero: 10, texto: 'Al ver Dios lo que hicieron, es decir, que habían abandonado su mal camino, cambió de parecer y no llevó a cabo la destrucción que había anunciado.'}
+  ],
+  [
+    {tipo: 'titulo', texto: 'Enojo de Jonás'},
+    {tipo: 'versiculo', numero: 1, texto: 'Pero esto disgustó mucho a Jonás y lo hizo enfurecer.'},
+    {tipo: 'versiculo', numero: 2, texto: 'Así que oró al Señor de esta manera:'},
+    {tipo: 'versiculo', numero: 3, texto: 'Así que ahora, Señor , te suplico que me quites la vida. ¡Prefiero morir que seguir viviendo!'},
+    {tipo: 'versiculo', numero: 4, texto: '—¿Tienes razón de enfurecerte tanto? —respondió el Señor .'},
+    {tipo: 'versiculo', numero: 5, texto: 'Jonás salió y se sentó al este de la ciudad. Allí hizo un cobertizo y se sentó bajo su sombra para ver qué iba a suceder con la ciudad.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Para aliviarlo de su malestar, Dios el Señor dispuso una planta, la cual creció hasta cubrirle a Jonás la cabeza con su sombra. Jonás se alegró muchísimo por la planta.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Pero al amanecer del día siguiente Dios dispuso que un gusano la hiriera y la planta se marchitó.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Al salir el sol, Dios dispuso un abrasador viento del este. Además, el sol hería a Jonás en la cabeza, de modo que este desfallecía. Con deseos de morirse, exclamó: «¡Prefiero morir que seguir viviendo!».'},
+    {tipo: 'versiculo', numero: 9, texto: 'Pero Dios dijo a Jonás:'},
+    {tipo: 'versiculo', numero: 10, texto: 'El Señor dijo:'},
+    {tipo: 'versiculo', numero: 11, texto: 'Y de Nínive, una gran ciudad donde hay más de ciento veinte mil personas que no distinguen su derecha de su izquierda y tanto ganado, ¿no habría yo de compadecerme?'}
+  ]
+];

@@ -1,0 +1,31 @@
+export default [
+  [
+    {tipo: 'versiculo', numero: 1, texto: 'Judas, siervo de Jesucristo y hermano de Santiago,'},
+    {tipo: 'versiculo', numero: 2, texto: 'Reciban misericordia, paz y amor en abundancia.'},
+    {tipo: 'versiculo', numero: 3, texto: 'Queridos hermanos, he deseado intensamente escribirles acerca de la salvación que tenemos en común. Ahora siento la necesidad de hacerlo para rogarles que sigan luchando vigorosamente por la fe encomendada a los creyentes una vez y para siempre.'},
+    {tipo: 'versiculo', numero: 4, texto: 'El problema es que se han infiltrado entre ustedes ciertos individuos que desde hace mucho tiempo han estado señalados para condenación. Son impíos que cambian en libertinaje la gracia de nuestro Dios y niegan a Jesucristo, nuestro único Soberano y Señor.'},
+    {tipo: 'titulo', texto: 'Pecado y condenación de los impíos'},
+    {tipo: 'versiculo', numero: 5, texto: 'Aunque ustedes ya saben muy bien todo esto, quiero recordarles que el Señor, después de liberar de la tierra de Egipto a su pueblo, destruyó a los que no creían.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Y a los ángeles que no mantuvieron su posición de autoridad, sino que abandonaron su propia morada, los tiene perpetuamente encarcelados en oscuridad para el juicio del gran día.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Así también Sodoma y Gomorra y las ciudades vecinas son puestas como ejemplo al sufrir el castigo de un fuego eterno por haber practicado, como aquellos, inmoralidad sexual y vicios contra la naturaleza.'},
+    {tipo: 'versiculo', numero: 8, texto: 'De la misma manera, llevadas por sus delirios, estas personas contaminan su cuerpo, desprecian la autoridad y maldicen a los seres celestiales.'},
+    {tipo: 'versiculo', numero: 9, texto: 'Ni siquiera el arcángel Miguel, cuando argumentaba con el diablo disputándole el cuerpo de Moisés, se atrevió a pronunciar contra él un juicio de maldición, sino que dijo: «¡Que el Señor te reprenda!».'},
+    {tipo: 'versiculo', numero: 10, texto: 'Estas, en cambio, maldicen todo lo que no entienden; y como animales irracionales, lo que entienden por instinto es precisamente lo que los corrompe.'},
+    {tipo: 'versiculo', numero: 11, texto: '¡Ay de los que siguieron el camino de Caín! Por ganar dinero se entregaron al error de Balán y perecieron en la rebelión de Coré.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Estas personas son un peligro oculto; sin ningún respeto convierten en festejos las comidas de amor fraternal que ustedes celebran. Buscan solo su propio provecho. Son nubes sin agua, llevadas por el viento. Son árboles que no dan fruto cuando debieran darlo; están doblemente muertos, arrancados de raíz.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Son violentas olas del mar que arrojan la espuma de sus actos vergonzosos. Son estrellas fugaces para quienes está reservada eternamente la más densa oscuridad.'},
+    {tipo: 'versiculo', numero: 14, texto: 'También Enoc, el séptimo patriarca a partir de Adán, profetizó acerca de ellos: «Miren, el Señor viene con millares y millares de sus santos,'},
+    {tipo: 'versiculo', numero: 15, texto: 'para someter a juicio a todos y para reprender a cada uno de los pecadores impíos por todas las malas obras que han cometido, así como por las injurias que han proferido contra él».'},
+    {tipo: 'versiculo', numero: 16, texto: 'Estos individuos son refunfuñadores y criticones, se dejan llevar por sus propios malos deseos, hablan con arrogancia y adulan a los demás para sacar ventaja.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Pero ustedes, queridos hermanos, recuerden el mensaje anunciado anteriormente por los apóstoles de nuestro Señor Jesucristo.'},
+    {tipo: 'versiculo', numero: 18, texto: 'Ellos decían: «En los últimos tiempos habrá burladores que vivirán según sus propias pasiones impías».'},
+    {tipo: 'versiculo', numero: 19, texto: 'Estos son los que causan divisiones y se dejan llevar por sus propios instintos, pues no tienen el Espíritu.'},
+    {tipo: 'versiculo', numero: 20, texto: 'Pero ustedes, queridos hermanos, edificándose sobre la base de su santísima fe y orando en el Espíritu Santo,'},
+    {tipo: 'versiculo', numero: 21, texto: 'manténganse en el amor de Dios, mientras esperan que nuestro Señor Jesucristo, en su misericordia, los lleve a vida eterna.'},
+    {tipo: 'versiculo', numero: 22, texto: 'Tengan compasión de los que dudan;'},
+    {tipo: 'versiculo', numero: 23, texto: 'a otros, sálvenlos arrebatándolos del fuego. Compadézcanse de los demás, pero tengan cuidado, aborrezcan hasta la ropa que haya sido contaminada por su cuerpo.'},
+    {tipo: 'versiculo', numero: 24, texto: 'A aquel que es poderoso para guardarlos sin caída y presentarlos sin mancha delante de su gloria con gran alegría,'},
+    {tipo: 'titulo', texto: 'Exhortación a la perseverancia'},
+    {tipo: 'versiculo', numero: 25, texto: 'al único Dios, nuestro Salvador por medio de Jesucristo nuestro Señor, sea la gloria y la majestad, el dominio y la autoridad, desde ahora y para siempre. Amén.'}
+  ]
+];

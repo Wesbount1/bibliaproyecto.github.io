@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor Biblia JSON → JS (Múltiples versiones)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            color: #222;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { text-align: center; margin-bottom: 30px; color: #0066cc; }
+        .instrucciones {
+            background: #f0f7ff;
+            border-left: 5px solid #0066cc;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+        .instrucciones ol { margin-left: 20px; margin-top: 10px; }
+        .instrucciones li { margin-bottom: 8px; }
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #0066cc;
+            border-radius: 8px;
+            background: #fff;
+            margin-bottom: 30px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        input[type="file"]:hover { border-color: #004c99; }
+        .botones {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .botones button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-convertir {
+            background: #0066cc;
+            color: #fff;
+        }
+        .btn-convertir:hover { background: #004c99; }
+        .btn-convertir:disabled { background: #ccc; cursor: not-allowed; }
+        .btn-descargar-todos {
+            background: #28a745;
+            color: #fff;
+        }
+        .btn-descargar-todos:hover { background: #218838; }
+        .btn-descargar-todos:disabled { background: #ccc; cursor: not-allowed; }
+        .progreso {
+            background: #e8f0ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .progreso-bar {
+            background: #0066cc;
+            height: 20px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .resultado {
+            display: none;
+            margin-top: 30px;
+        }
+        .version-block {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .version-header {
+            background: #0066cc;
+            color: #fff;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .version-header .estado {
+            font-size: 0.85em;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        .version-body {
+            padding: 20px;
+        }
+        .version-body p {
+            margin: 0 0 15px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .libros-lista {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fafafa;
+        }
+        .libro-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+        }
+        .libro-item:last-child { border-bottom: none; }
+        .btn-descargar-zip {
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: bold;
+            white-space: nowrap;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn-descargar-zip:hover { background: #218838; }
+        .btn-descargar-zip:disabled { background: #ccc; cursor: not-allowed; }
+        .advertencia {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #ffc107;
+        }
+        .exito {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #28a745;
+            display: none;
+        }
+        .total-contador {
+            text-align: center;
+            font-size: 1.1em;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📖 Conversor Biblia JSON → JS</h1>
+
+    <div class="instrucciones">
+        <h3>Cómo usar:</h3>
+        <ol>
+            <li>Descarga uno o varios archivos .json del repositorio (ej. <code>RVR1960_vid_149.json</code>, <code>NTV_vid_127.json</code>, etc.)</li>
+            <li>Súbelos todos a la vez usando el botón de abajo (selecciónalos manteniendo Ctrl o Shift)</li>
+            <li>Haz clic en "Convertir todas las versiones"</li>
+            <li>Descarga el ZIP de cada versión y guárdalos en carpetas separadas dentro de tu carpeta <code>data/</code> (ej. <code>data/rvr1960/</code>, <code>data/ntv/</code>)</li>
+        </ol>
+    </div>
+
+    <input type="file" id="archivosJson" accept=".json" multiple>
+
+    <div class="botones">
+        <button id="btnConvertir" class="btn-convertir" disabled>Convertir todas las versiones</button>
+        <button id="btnDescargarTodos" class="btn-descargar-todos" disabled>Descargar todos los ZIP</button>
+    </div>
+
+    <div id="mensajeExito" class="exito"></div>
+
+    <div class="progreso" id="progreso">
+        <div style="margin-bottom: 8px; font-weight: bold;" id="textoProgresoTitulo">Procesando versiones...</div>
+        <div class="progreso-bar" id="barraProgreso"></div>
+        <div id="textoProgreso">0%</div>
+    </div>
+
+    <div class="total-contador" id="totalContador" style="display:none;"></div>
+
+    <div class="resultado" id="resultado">
+        <h3>Versiones procesadas:</h3>
+        <div id="listaVersiones"></div>
+    </div>
+
+    <div class="advertencia">
+        <strong>Nota:</strong> Los archivos JSON de ese repositorio son muy grandes (23-36 MB cada uno). 
+        El conversor los procesa en tu navegador, así que puede tardar un momento según tu computadora y tu conexión.
+    </div>
+</div>
+
+<script>
+const input = document.getElementById('archivosJson');
+const btnConvertir = document.getElementById('btnConvertir');
+const btnDescargarTodos = document.getElementById('btnDescargarTodos');
+const progreso = document.getElementById('progreso');
+const barra = document.getElementById('barraProgreso');
+const textoProgreso = document.getElementById('textoProgreso');
+const textoProgresoTitulo = document.getElementById('textoProgresoTitulo');
+const resultado = document.getElementById('resultado');
+const listaVersiones = document.getElementById('listaVersiones');
+const mensajeExito = document.getElementById('mensajeExito');
+const totalContador = document.getElementById('totalContador');
+
+let archivosJson = [];
+let zipsGenerados = [];
+
+input.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files);
+    if (files.length === 0) return;
+
+    btnConvertir.disabled = true;
+    btnDescargarTodos.disabled = true;
+    btnConvertir.textContent = 'Leyendo archivos...';
+    resultado.style.display = 'none';
+    mensajeExito.style.display = 'none';
+    totalContador.style.display = 'none';
+    archivosJson = [];
+    zipsGenerados = [];
+
+    try {
+        for (const file of files) {
+            const texto = await file.text();
+            const datos = JSON.parse(texto);
+            
+            let nombreVersion = 'version';
+            if (datos.local_abbreviation) {
+                nombreVersion = datos.local_abbreviation.toLowerCase();
+            } else if (datos.version_id) {
+                nombreVersion = 'v' + datos.version_id;
+            }
+            nombreVersion = nombreVersion.replace(/[^a-z0-9]/g, '_');
+
+            archivosJson.push({
+                file: file,
+                nombreArchivo: file.name,
+                nombreVersion: nombreVersion,
+                datos: datos
+            });
+        }
+
+        btnConvertir.disabled = false;
+        btnConvertir.textContent = 'Convertir todas las versiones';
+        alert(`Se cargaron ${archivosJson.length} archivo(s) correctamente. Ahora haz clic en "Convertir".`);
+    } catch (err) {
+        alert('Error al leer un archivo: ' + err.message);
+        btnConvertir.disabled = true;
+    }
+});
+
+// Decodificar entidades HTML (&#243; → ó, etc.)
+function decodificarEntidades(texto) {
+    const temp = document.createElement('textarea');
+    temp.innerHTML = texto;
+    return temp.value;
+}
+
+// Extraer versículos de forma robusta de un capítulo
+function extraerVersiculosDeCapitulo(ch) {
+    const html = ch.html || '';
+    if (!html) return [];
+
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+
+    const versiculos = [];
+    const verseSpans = temp.querySelectorAll('.verse');
+
+    if (verseSpans.length > 0) {
+        verseSpans.forEach(v => {
+            // Buscar el span .content dentro del .verse
+            const content = v.querySelector('.content');
+            let texto = '';
+            if (content) {
+                texto = content.textContent.trim();
+            } else {
+                // Si no hay .content, tomar todo el texto del .verse excluyendo .label
+                const label = v.querySelector('.label');
+                if (label) {
+                    label.remove();
+                }
+                texto = v.textContent.trim();
+            }
+            // Decodificar entidades HTML y limpiar
+            texto = decodificarEntidades(texto).replace(/\s+/g, ' ').trim();
+            if (texto) {
+                versiculos.push(texto);
+            }
+        });
+    } else {
+        // Fallback: si no hay spans .verse, intentar extraer todo el texto
+        const text = temp.textContent.trim();
+        if (text) {
+            versiculos.push(decodificarEntidades(text).replace(/\s+/g, ' ').trim());
+        }
+    }
+
+    return versiculos;
+}
+
+function generarContenidoJS(capitulos) {
+    return `export default [\n` +
+        capitulos.map((cap, ci) => {
+            const versos = cap.map((v, vi) => `    '${v.replace(/'/g, "\\'")}'`).join(',\n');
+            return `  [\n${versos}\n  ]`;
+        }).join(',\n') +
+        `\n];`;
+}
+
+btnConvertir.addEventListener('click', async () => {
+    if (archivosJson.length === 0) return;
+
+    progreso.style.display = 'block';
+    resultado.style.display = 'block';
+    listaVersiones.innerHTML = '';
+    btnConvertir.disabled = true;
+    btnDescargarTodos.disabled = true;
+    zipsGenerados = [];
+
+    const totalVersiones = archivosJson.length;
+    let versionesProcesadas = 0;
+
+    for (const archivo of archivosJson) {
+        const books = archivo.datos.books;
+        if (!books || books.length === 0) {
+            versionesProcesadas++;
+            const pct = Math.round((versionesProcesadas / totalVersiones) * 100);
+            barra.style.width = pct + '%';
+            textoProgreso.textContent = pct + '%';
+            textoProgresoTitulo.textContent = `Procesando ${archivo.nombreVersion}...`;
+            continue;
+        }
+
+        const zip = new JSZip();
+        const librosHTML = [];
+        let totalLibros = 0;
+        let totalVersiculosVacios = 0;
+
+        for (let i = 0; i < books.length; i++) {
+            const book = books[i];
+            const chapters = book.chapters || [];
+
+            const capitulos = chapters.map(ch => extraerVersiculosDeCapitulo(ch));
+
+            const nombreArchivo = book.usfm.toLowerCase() + '.js';
+            const jsContent = generarContenidoJS(capitulos);
+
+            zip.file(nombreArchivo, jsContent);
+            totalLibros++;
+
+            librosHTML.push(`
+                <div class="libro-item">
+                    <span><strong>${book.human}</strong> (${book.usfm})</span>
+                </div>
+            `);
+
+            const pctTotal = Math.round(((versionesProcesadas + (i + 1) / books.length) / totalVersiones) * 100);
+            barra.style.width = pctTotal + '%';
+            textoProgreso.textContent = pctTotal + '%';
+            textoProgresoTitulo.textContent = `Procesando ${archivo.nombreVersion}...`;
+        }
+
+        const blob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(blob);
+
+        zipsGenerados.push({
+            nombreVersion: archivo.nombreVersion,
+            nombreArchivoOriginal: archivo.nombreArchivo,
+            zip: zip,
+            blob: blob,
+            url: url,
+            totalLibros: totalLibros,
+            librosHTML: librosHTML
+        });
+
+        const versionBlock = document.createElement('div');
+        versionBlock.className = 'version-block';
+        versionBlock.innerHTML = `
+            <div class="version-header">
+                <span>${archivo.nombreVersion.toUpperCase()}</span>
+                <span class="estado">${totalLibros} libros</span>
+            </div>
+            <div class="version-body">
+                <p><strong>Archivo original:</strong> ${archivo.nombreArchivo}</p>
+                <div class="libros-lista">
+                    ${librosHTML.join('')}
+                </div>
+                <a href="${url}" download="${archivo.nombreVersion}_libros.zip" class="btn-descargar-zip">⬇ Descargar ZIP de ${archivo.nombreVersion}</a>
+            </div>
+        `;
+        listaVersiones.appendChild(versionBlock);
+
+        versionesProcesadas++;
+        const pct = Math.round((versionesProcesadas / totalVersiones) * 100);
+        barra.style.width = pct + '%';
+        textoProgreso.textContent = pct + '%';
+    }
+
+    btnConvertir.disabled = false;
+    btnConvertir.textContent = 'Conversión completada';
+    btnConvertir.style.background = '#28a745';
+    btnDescargarTodos.disabled = false;
+
+    totalContador.textContent = `✅ Se procesaron ${totalVersiones} versión(es) con éxito.`;
+    totalContador.style.display = 'block';
+
+    mensajeExito.textContent = `Listo. Descarga cada ZIP y descompréndelos en carpetas separadas dentro de tu carpeta data/ (ej. data/rvr1960/, data/ntv/).`;
+    mensajeExito.style.display = 'block';
+
+    resultado.scrollIntoView({ behavior: 'smooth' });
+});
+
+btnDescargarTodos.addEventListener('click', async () => {
+    if (zipsGenerados.length === 0) return;
+
+    btnDescargarTodos.disabled = true;
+    btnDescargarTodos.textContent = 'Descargando todos...';
+
+    for (const z of zipsGenerados) {
+        const a = document.createElement('a');
+        a.href = z.url;
+        a.download = `${z.nombreVersion}_libros.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        await new Promise(r => setTimeout(r, 300));
+    }
+
+    btnDescargarTodos.disabled = false;
+    btnDescargarTodos.textContent = 'Descargar todos los ZIP';
+});
+</script>
+
+</body>
+</html>

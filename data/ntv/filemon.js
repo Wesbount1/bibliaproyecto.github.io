@@ -1,0 +1,32 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Saludos de Pablo'},
+    {tipo: 'versiculo', numero: 1, texto: 'Yo, Pablo, prisionero por predicar la Buena Noticia acerca de Cristo Jesús, junto con nuestro hermano Timoteo, les escribo esta carta a Filemón, nuestro amado colaborador,'},
+    {tipo: 'versiculo', numero: 2, texto: 'a nuestra hermana Apia, a Arquipo, nuestro compañero en la lucha, y a la iglesia que se reúne en tu casa.'},
+    {tipo: 'versiculo', numero: 3, texto: 'Que Dios nuestro Padre y el Señor Jesucristo les den gracia y paz.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Filemón, siempre le doy gracias a mi Dios cuando oro por ti'},
+    {tipo: 'titulo', texto: 'Agradecimiento y oración de Pablo'},
+    {tipo: 'versiculo', numero: 5, texto: 'porque sigo oyendo de tu fe en el Señor Jesús y de tu amor por todo el pueblo de Dios.'},
+    {tipo: 'versiculo', numero: 6, texto: 'Pido a Dios que pongas en práctica la generosidad que proviene de tu fe a medida que comprendes y vives todo lo bueno que tenemos en Cristo.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Hermano, tu amor me ha dado mucha alegría y consuelo, porque muchas veces tu bondad reanimó el corazón del pueblo de Dios.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Por esta razón me atrevo a pedirte un favor. Podría exigírtelo en el nombre de Cristo, porque es correcto que lo hagas;'},
+    {tipo: 'versiculo', numero: 9, texto: 'pero por amor, prefiero simplemente pedirte el favor. Toma esto como una petición mía, de Pablo, un hombre viejo y ahora también preso por la causa de Cristo Jesús.'},
+    {tipo: 'titulo', texto: 'Súplica de Pablo por Onésimo'},
+    {tipo: 'versiculo', numero: 10, texto: 'Te suplico que le muestres bondad a mi hijo Onésimo. Me convertí en su padre en la fe mientras yo estaba aquí, en la cárcel.'},
+    {tipo: 'versiculo', numero: 11, texto: 'Onésimo no fue de mucha ayuda para ti en el pasado, pero ahora nos es muy útil a los dos.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Te lo envío de vuelta, y con él va mi propio corazón.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Quería retenerlo aquí conmigo mientras estoy en cadenas por predicar la Buena Noticia, y él me hubiera ayudado de tu parte;'},
+    {tipo: 'versiculo', numero: 14, texto: 'pero no quise hacer nada sin tu consentimiento. Preferí que ayudaras de buena gana y no por obligación.'},
+    {tipo: 'versiculo', numero: 15, texto: 'Parece que perdiste a Onésimo por un corto tiempo para que ahora pudieras tenerlo de regreso para siempre.'},
+    {tipo: 'versiculo', numero: 16, texto: 'Él ya no es como un esclavo para ti. Es más que un esclavo, es un hermano amado, especialmente para mí. Ahora será de más valor para ti, como persona y como hermano en el Señor.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Así que, si me consideras tu compañero, recíbelo a él como me recibirías a mí.'},
+    {tipo: 'versiculo', numero: 18, texto: 'Si te perjudicó de alguna manera o te debe algo, cóbramelo a mí.'},
+    {tipo: 'versiculo', numero: 19, texto: 'Yo , Pablo, escribo esto con mi propia mano : « Yo te lo pagaré ». ¡Y no mencionaré que tú me debes tu propia alma !'},
+    {tipo: 'versiculo', numero: 20, texto: 'Sí, mi hermano, te ruego que me hagas este favor por amor al Señor. Dame ese ánimo en Cristo.'},
+    {tipo: 'versiculo', numero: 21, texto: 'Mientras escribo esta carta estoy seguro de que harás lo que te pido, ¡y aún más!'},
+    {tipo: 'versiculo', numero: 22, texto: 'Otra cosa: por favor, prepárame un cuarto de huéspedes, porque espero que Dios responda a las oraciones de ustedes y que me permita volver a visitarlos pronto.'},
+    {tipo: 'versiculo', numero: 23, texto: 'Epafras, mi compañero de prisión en Cristo Jesús, les manda saludos.'},
+    {tipo: 'versiculo', numero: 24, texto: 'También los saludan Marcos, Aristarco, Demas y Lucas, mis colaboradores.'},
+    {tipo: 'versiculo', numero: 25, texto: 'Que la gracia del Señor Jesucristo sea con el espíritu de cada uno de ustedes.'}
+  ]
+];

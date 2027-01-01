@@ -1,0 +1,32 @@
+export default [
+  [
+    {tipo: 'titulo', texto: 'Saludo'},
+    {tipo: 'versiculo', numero: 1, texto: 'Yo, Pablo, prisionero de Jesucristo, y el hermano Timoteo, al amado Filemón, colaborador nuestro,'},
+    {tipo: 'versiculo', numero: 2, texto: 'a la amada hermana Apia, a Arquipo, nuestro compañero de milicia, y a la iglesia que está en tu casa:'},
+    {tipo: 'versiculo', numero: 3, texto: 'Reciban ustedes gracia y paz de Dios nuestro Padre, y del Señor Jesucristo.'},
+    {tipo: 'versiculo', numero: 4, texto: 'Doy gracias a mi Dios siempre que me acuerdo de ti en mis oraciones,'},
+    {tipo: 'versiculo', numero: 5, texto: 'porque me he enterado del amor y de la fe que tienes hacia el Señor Jesús, y para con todos los santos;'},
+    {tipo: 'titulo', texto: 'El amor y la fe de Filemón'},
+    {tipo: 'versiculo', numero: 6, texto: 'y pido que la participación de tu fe sea eficaz en el conocimiento de todo el bien que está en ustedes por Cristo Jesús.'},
+    {tipo: 'versiculo', numero: 7, texto: 'Hermano, tenemos gran gozo y consolación en tu amor, porque por ti han sido reconfortados los corazones de los santos.'},
+    {tipo: 'versiculo', numero: 8, texto: 'Por eso, y aunque tengo mucha libertad en Cristo para mandarte lo que conviene,'},
+    {tipo: 'versiculo', numero: 9, texto: 'más bien te ruego por amor. Yo, Pablo, que ya soy anciano, y además prisionero de Jesucristo,'},
+    {tipo: 'versiculo', numero: 10, texto: 'te ruego por mi hijo Onésimo, que es el fruto de mis prisiones.'},
+    {tipo: 'versiculo', numero: 11, texto: 'En otro tiempo, él te resultaba inútil, pero ahora nos es útil a ti y a mí.'},
+    {tipo: 'versiculo', numero: 12, texto: 'Ahora vuelvo a enviártelo, y te pido recibirlo como si me recibieras a mí mismo.'},
+    {tipo: 'versiculo', numero: 13, texto: 'Yo quisiera retenerlo conmigo, para que me sirviera en mis prisiones por el evangelio, en lugar tuyo;'},
+    {tipo: 'titulo', texto: 'Pablo intercede por Onésimo'},
+    {tipo: 'versiculo', numero: 14, texto: 'pero no he querido hacer nada sin tu consentimiento, para que tu favor no te resulte una imposición, sino que sea un acto voluntario.'},
+    {tipo: 'versiculo', numero: 15, texto: 'Tal vez para esto se apartó de ti por algún tiempo; para que lo recibieras para siempre,'},
+    {tipo: 'versiculo', numero: 16, texto: 'no ya como a un esclavo, sino como a alguien más que un esclavo, como a un hermano amado, de manera especial para mí, pero más aún para ti, tanto en la carne como en el Señor.'},
+    {tipo: 'versiculo', numero: 17, texto: 'Así que, si me consideras tu compañero, recíbelo como si fuera yo mismo.'},
+    {tipo: 'versiculo', numero: 18, texto: 'Y si algún daño te causó, o si te debe algo, ponlo a mi cuenta.'},
+    {tipo: 'versiculo', numero: 19, texto: 'Yo, Pablo, escribo esto de mi puño y letra; yo te lo pagaré; por no decir que tú mismo estás en deuda conmigo.'},
+    {tipo: 'versiculo', numero: 20, texto: 'Así es, hermano; permíteme sacar algún provecho de ti en el Señor; reconforta mi corazón en el Señor.'},
+    {tipo: 'versiculo', numero: 21, texto: 'Te he escrito porque confío en tu obediencia, y porque sé que harás aun más de lo que te pido.'},
+    {tipo: 'versiculo', numero: 22, texto: 'Prepárame también alojamiento, pues espero que por las oraciones de ustedes se les concederá verme.'},
+    {tipo: 'versiculo', numero: 23, texto: 'Te saludan Epafras, que es mi compañero de prisiones por Cristo Jesús,'},
+    {tipo: 'versiculo', numero: 24, texto: 'y mis colaboradores Marcos, Aristarco, Demas y Lucas.'},
+    {tipo: 'versiculo', numero: 25, texto: 'Que la gracia de nuestro Señor Jesucristo sea con su espíritu. Amén.'}
+  ]
+];
